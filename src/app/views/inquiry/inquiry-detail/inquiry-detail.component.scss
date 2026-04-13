@@ -1,0 +1,93 @@
+ul[role="tablist"] {
+  flex-wrap: nowrap;
+  scrollbar-width: none;
+
+  li {
+    text-wrap: nowrap;
+
+    &>a.active span.bullet {
+      text-wrap: nowrap;
+      background: #2cb45b;
+    }
+  }
+}
+
+span.bullet {
+  width: 18px;
+  height: 18px;
+  display: block;
+  border-radius: 50%;
+  background: #f9f9f9;
+  box-shadow: 1px 2px 4px rgb(0 0 0 / 16%);
+}
+
+.tabset-container-overflow {
+  box-shadow: 6px 0px 12px rgb(0 0 0 / 16%);
+
+  ul[role="tablist"] {
+    height: 44px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: #fff;
+  }
+}
+
+.pengajuan-content {
+  height: calc(100vh - 100px);
+
+  &.overflow-auto {
+    scrollbar-width: thin;
+    scrollbar-color: #a2cdf2 #f1f0f0;
+  }
+
+  &.have-note {
+    height: calc(100vh - 185px);
+  }
+
+}
+
+.shadow-b>ul[role="tablist"] {
+  box-shadow: 6px 0px 12px rgba(0, 0, 0, 0.16);
+}
+
+.tab-pengajuan {
+
+  ul.nav-pills[role="tablist"] {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  ul.nav-pills[role="tablist"]::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-item {
+    flex: 0 0 auto;
+  }
+
+  .nav-link {
+    background: transparent !important;
+    border-radius: 0 !important;
+    color: #6b7280; // abu teks
+    padding: 12px 16px;
+    position: relative;
+  }
+
+  .nav-link.active {
+    color: #2563eb; // biru teks aktif
+  }
+
+  .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 7px;
+    background: #5aa2ff;
+  }
+}

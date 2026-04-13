@@ -1,0 +1,64 @@
+<div class="summary-container">
+    <!-- Konsumen-info -->
+    <app-konsumen-info></app-konsumen-info>
+    <!-- Summary Awal -->
+    <app-summary-awal></app-summary-awal>
+    <!-- History Approval -->
+    <app-history-approval [historyGroups]="historyGroups$ | async"
+        [loading]="loadingHistory$ | async"></app-history-approval>
+    <!-- Pre-Screening -->
+    <app-summary-prescreening [appId]="appId"></app-summary-prescreening>
+    <!-- Prescreening Kendaraan -->
+    <app-summary-prescreening-kendaraan [appId]="appId"></app-summary-prescreening-kendaraan>
+    <!-- Profile Konsumen -->
+    <app-profile-konsumen></app-profile-konsumen>
+    <!-- Analisa 5C -->
+    <app-summary-analisa5c></app-summary-analisa5c>
+    <!-- Penyimpangan -->
+    <app-penyimpangan></app-penyimpangan>
+    <!-- Notes CMO -->
+    <app-notes-cmo></app-notes-cmo>
+    <div class="row my-3">
+        <!-- Reject -->
+        <div class="col-6 pr-2">
+            <button class="btn-bcaf btn-bcaf-danger-outline w-100 mt-2 mb-2">
+                Reject
+            </button>
+        </div>
+        <!-- AWC -->
+        <div class="col-6 pl-2">
+            <button class="btn-bcaf btn-bcaf-outline w-100 mt-2 mb-2">
+                AWC
+            </button>
+        </div>
+        <!-- Approve / Lanjutkan -->
+        <div class="col-12">
+            <button (click)="onApproval('APPROVE')" class="btn-bcaf btn-bcaf-primary w-100 mt-2 mb-2">
+                Approve
+            </button>
+        </div>
+    </div>
+</div>
+
+<div #approvalBMSlideup class="slide-up">
+    <div class="slide-up-toggler" (click)="toggleApprovalForm()"></div>
+    <div class="slide-up-content">
+        <div class="relative-container mb-2">
+            <textarea #descInput name="approvalDescription" class="form-control" cols="30" rows="5"
+                (input)="onDescriptionChange(descInput.value)">
+            </textarea>
+            <span class="placeholder">tehjsds</span>
+            <div class="invalid-feedback">Wajib diisi</div>
+        </div>
+        <div (click)="openCaptureOptionModal()">
+            <strong>upload file</strong>
+        </div>
+        <button class="btn-bcaf btn-bcaf-primary w-100">Approve Sekarang</button>
+    </div>
+</div>
+
+<!-- Backdrop -->
+<div class="slide-up-backdrop" (click)="closeApprovalForm()"></div>
+
+<div *ngIf="(unlocking$ | async)" class="text-sm text-gray-500">Unlocking data...</div>
+<div *ngIf="(unlockError$ | async) as err" class="text-sm text-red-500">Unlock gagal: {{ err }}</div>

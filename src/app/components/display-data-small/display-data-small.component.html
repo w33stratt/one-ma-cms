@@ -1,0 +1,19 @@
+@if (display === 'column') {
+<div class="{{ className }}">
+    <div class="label-title {{ labelClass }} ">{{label}}</div>
+    @if (sublabel) {
+    <div class="label-title">{{sublabel}}</div>
+    }
+    <div class="label-value {{ valueClass }}">{{ prefix }} {{ value | defaultDisplay}} {{ suffix }}</div>
+</div>
+}
+
+@if (display === 'inline') {
+<div class="d-flex gap-1 p-1">
+    <div class="text-blur flex-shrink-0 fs-12 text-break">{{label}}</div>
+    @if (sublabel) {
+    <div class="label-title">{{sublabel}}</div>
+    }
+    <div class="fs-12 font-weight-bold {{ valueClass }}">{{ prefix }} {{ value | defaultDisplay}} {{ suffix }}</div>
+</div>
+}

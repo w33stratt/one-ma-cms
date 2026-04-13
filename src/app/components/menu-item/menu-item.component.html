@@ -1,0 +1,11 @@
+<div class="menu-item-container">
+  <a (click)="openPage()" routerLinkActive="router-link-active">
+    <div class="menu-item-img">
+      @if (menu.name_type) {
+      <div class="menu-item-notification">{{ menu.menu_name }}</div>
+      }
+      <img [src]="imageSrc" [alt]="menu.menu_name" width="50" height="50" />
+    </div>
+  </a>
+  <div class="menu-item-title">{{ menu.menu_name }}</div>
+</div>

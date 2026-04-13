@@ -1,0 +1,27 @@
+.menu-tabs {
+    border-bottom: 1px solid #eee;
+
+    .tab-item {
+        font-size: 13px;
+        color: #666;
+    }
+
+    .card-section {
+        border-radius: 10px;
+        border: 1px solid #eee;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        background: #fff;
+    }
+
+    table {
+        font-size: 14px;
+
+        th {
+            font-weight: 600;
+        }
+
+        td {
+            vertical-align: middle;
+        }
+    }
+}

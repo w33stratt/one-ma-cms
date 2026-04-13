@@ -1,0 +1,80 @@
+.slik-container {
+    background: #fff;
+    border-radius: 0.5rem;
+
+    .text-bcaf-blue {
+        color: #0056b3;
+    }
+
+    .fw-600 {
+        font-weight: 600;
+    }
+
+    .slik-group {
+        margin-top: 1rem;
+
+        .group-title {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 0.25rem;
+        }
+
+        .slik-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.45rem 0.75rem;
+            font-size: 0.85rem;
+            border-radius: 0.25rem;
+            background-color: #fff;
+            transition: background-color 0.2s ease;
+
+            &.alt-bg {
+                background-color: #f8f9fa;
+            }
+
+            &:hover:not(.disabled) {
+                background-color: #eaf3ff;
+            }
+
+            span {
+                color: #212529;
+            }
+
+            .icon-btn {
+                background: none;
+                border: none;
+                padding: 0;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: opacity 0.2s ease;
+
+                &:disabled {
+                    cursor: default;
+                }
+
+                .icon {
+                    width: 18px;
+                    height: 18px;
+                    filter: none;
+                }
+
+                &:disabled .icon {
+                    filter: grayscale(100%);
+                    opacity: 0.5;
+                }
+            }
+
+            &.disabled {
+                background-color: #f2f2f2;
+                pointer-events: none;
+
+                span {
+                    color: #333;
+                }
+            }
+        }
+    }
+}

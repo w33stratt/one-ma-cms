@@ -1,0 +1,64 @@
+<app-konsumen-info></app-konsumen-info>
+<div class="custom-accordion mt-4">
+    @for (item of detailPengajuan; track $index) {
+    <div class="accordion-item">
+        <div class="accordion-header" (click)="toggleAccordion($index)">
+            <span class="accordion-title">{{ item.title }}</span>
+            <fa-icon [icon]="openIndex === $index ? faChevronUp : faChevronDown" class="chevron-icon">
+            </fa-icon>
+        </div>
+        <div class="accordion-body" [class.show]="openIndex === $index">
+            @switch (item.title) {
+            @case ('Konsumen') {
+            <app-summary-konsumen></app-summary-konsumen>
+            }
+            @case ('General') {
+            <app-summary-general></app-summary-general>
+            }
+            @case ('FAP') {
+            <app-summary-fap></app-summary-fap>
+            }
+            @case ('ECN & Penjamin') {
+            <app-summary-ecn-penjamin></app-summary-ecn-penjamin>
+            }
+            @case ('Matching Result') {
+            <app-summary-matching-result></app-summary-matching-result>
+            }
+            @case ('Matching Result') {
+            <app-summary-matching-result></app-summary-matching-result>
+            }
+            @case ('Load Data') {
+            <app-summary-loan-data></app-summary-loan-data>
+            }
+            @case ('Penyimpangan') {
+            <app-summary-penyimpangan></app-summary-penyimpangan>
+            }
+            @default {
+            <div>Pilihan tidak ditemukan</div>
+            }
+            }
+        </div>
+    </div>
+    }
+</div>
+
+<div class="row my-3">
+        <!-- Reject -->
+        <div class="col-6 pr-2">
+            <button class="btn-bcaf btn-bcaf-danger-outline w-100 mt-2 mb-2">
+                Reject
+            </button>
+        </div>
+        <!-- AWC -->
+        <div class="col-6 pl-2">
+            <button class="btn-bcaf btn-bcaf-outline w-100 mt-2 mb-2">
+                AWC
+            </button>
+        </div>
+        <!-- Approve / Lanjutkan -->
+        <div class="col-12">
+            <button class="btn-bcaf btn-bcaf-primary w-100 mt-2 mb-2">
+                Approve
+            </button>
+        </div>
+    </div>

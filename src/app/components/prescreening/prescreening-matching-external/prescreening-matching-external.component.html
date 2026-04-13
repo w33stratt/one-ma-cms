@@ -1,0 +1,26 @@
+<section id="matching-external" class="border-0">
+    <div class="card-status mb-2">
+        <div class="status-text fs-14">
+            <div>Matching External</div>
+            <div class="lh-1">
+                <span *ngIf="data?.matching?.status === 'DONE'" class="fs-10">
+                    <ng-container *ngIf="!isRecomendationBM">
+                        <span *ngIf="data?.matching?.passed" class="font-weight-bold text-success">Clean</span>
+                        <span *ngIf="!data?.matching?.passed" class="font-weight-bold text-danger">Tidak Sesuai</span>
+                    </ng-container>
+                    <ng-container *ngIf="isRecomendationBM">
+                        <span *ngIf="data?.matching?.passed" class="font-weight-bold text-success">Clean</span>
+                        <span *ngIf="!data?.matching?.passed" class="font-weight-bold text-danger">Ada di Dukcapil tp
+                            tdk
+                            sesuai</span>
+                    </ng-container>
+                </span>
+                <span *ngIf="data?.matching?.status === 'DONE'" class=" ml-1 fs-10 font-weight-bold text-primary">
+                    <a (click)="openMatchingExternalModal()">Lihat Detail</a>
+                </span>
+            </div>
+        </div>
+        <app-prescreening-status class="d-flex" [status]="data?.matching?.status"
+            [passed]="data?.matching?.passed"></app-prescreening-status>
+    </div>
+</section>

@@ -1,0 +1,37 @@
+<div class="overflow-auto">
+    <app-card-placeholder [isTransparent]="true" *ngIf="isLoading"></app-card-placeholder>
+    <div class="card-body box-shadow mb-2">
+        <app-bcaf-accordion [oneAtTime]="true" [theme]="'theme-bcaf'" *ngIf="!isLoading">
+            <ac-group title="Character" (click)="loadTab('character')">
+                <div content>
+                    Data Konsumen
+                </div>
+            </ac-group>
+            <ac-group title="Capacity" (click)="loadTab('capacity')">
+                <div content>
+                    Data Pekerjaan
+                </div>
+            </ac-group>
+            <ac-group title="Capital" (click)="loadTab('capital')">
+                <div content>
+                    Summary Pefindo
+                </div>
+            </ac-group>
+            <ac-group title="Collateral" (click)="loadTab('collateral')">
+                <div content>
+                    History RO (BCA Finance)
+                </div>
+            </ac-group>
+            <ac-group title="Condition" (click)="loadTab('condition')">
+                <div content>
+                    Data Pengajuan Kredit
+                </div>
+            </ac-group>
+            <ac-group title="Kesimpulan Analisa 5C" (click)="loadTab('kesimpulanAnalisa5c')">
+                <div content>
+                    Data Penghasilan & Pengeluaran
+                </div>
+            </ac-group>
+        </app-bcaf-accordion>
+    </div>
+</div>

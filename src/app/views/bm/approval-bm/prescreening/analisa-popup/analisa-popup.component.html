@@ -1,0 +1,22 @@
+<div class="modal-overlay">
+    <div class="modal-container analisa-5c-modal shadow p-2">
+        <!-- Header -->
+        <div class="modal-header border-0 pb-0 d-flex justify-content-between align-items-center sticky-header">
+            <h5 class="modal-title fw-bold text-bcaf-blue">Analisa 5C</h5>
+            <button type="button" class="btn-close" aria-label="Close" (click)="close()">
+                <img src="assets/icons/close-btn.svg" alt="close" />
+            </button>
+        </div>
+        <!-- Body -->
+        <div class="modal-body analisa-5c">
+            <div class="analisa-section" *ngFor="let item of analisaList">
+                <h6 class="fw-bold text-bcaf-blue mb-2">{{ item.title }}</h6>
+                <ul class="list-unstyled mb-0">
+                    <li *ngFor="let point of item.points">
+                        <span [class.fw-semibold]="point.highlight">{{ point.text }}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

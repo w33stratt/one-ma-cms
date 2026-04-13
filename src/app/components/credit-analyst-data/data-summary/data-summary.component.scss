@@ -1,0 +1,39 @@
+.summary-card {
+    background: linear-gradient(to right, #ffffff, #e7f6ff) padding-box, linear-gradient(to right, #2c7fe4, #0198ea) border-box;
+    border: 2px solid transparent;
+    border-radius: 8px;
+
+    h6 {
+        margin-bottom: 8px;
+    }
+
+    ul {
+        padding-left: 18px;
+        margin: 0;
+
+        li {
+            margin-bottom: 4px;
+        }
+    }
+}
+
+.deviasi-item-header {
+    background-color: #f3f3f3;
+    padding: 10px;
+}
+
+.deviasi-item-header-card {
+    background-color: #e5e5e5;
+    height: 32px !important;
+}
+
+.keterangan-name {
+    font-family: "Open Sans Regular", sans-serif;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.keterangan-checker {
+    border-radius: 10px;
+    border: solid 1px rgb(236, 236, 236);
+}

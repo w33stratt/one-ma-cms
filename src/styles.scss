@@ -1,0 +1,370 @@
+/* You can add global styles to this file, and also import other style files */
+@use 'bootstrap/scss/bootstrap' as *;
+@use './scss/card.scss';
+@use './scss/button.scss';
+@use './scss/text.scss';
+@use './scss/form.scss';
+@use './scss/step.scss';
+@use './scss/drawer.scss';
+@use './scss/ng-select-multiple.scss';
+
+
+$base-text-color: #717171;
+
+@font-face {
+    font-family: 'Open Sans';
+    src: url('/assets/fonts/Open_Sans/OpenSans-Regular.ttf') format('truetype');
+}
+
+body {
+    font-family: 'Open Sans Regular', sans-serif;
+    background: #f8fff9;
+}
+
+.mobile-container {
+    margin: auto;
+    position: relative;
+    background: #f8fbff;
+    min-height: 100vh;
+}
+
+.with-title-search-header {
+    padding-top: 70px;
+}
+
+.with-account-header {
+    padding-top: 90px;
+}
+
+.with-account-header-desktop {
+    margin-top: 84px;
+}
+
+.fixed-top-container {
+    top: 0;
+    position: fixed;
+    z-index: 2;
+    width: 100vw;
+}
+
+.fix-bottom-container {
+    position: fixed;
+    width: 100vw;
+}
+
+.uc-bg-color {
+    background: #f8fbff !important;
+}
+
+.list-uc-with-search {
+    min-height: calc(100vh - 140px);
+    background: #f8fbff !important;
+    padding-bottom: 1.5rem;
+}
+
+.input-with-icon .icon {
+    position: absolute;
+    left: 0.75rem;
+    /* Adjust this value based on the padding-left value */
+    color: #6c757d;
+    margin-top: -10px;
+    transform: rotateY(180deg);
+}
+
+.mt-140px {
+    margin-top: 140px;
+}
+
+.card {
+    background: #ffffff !important;
+    gap: 0px;
+    opacity: 0px;
+    border: 1px solid #F5F5F5;
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+}
+
+.card-body {
+    padding: 12px;
+}
+
+.gap-1 {
+    gap: 0.4rem;
+}
+
+.rotate-90 {
+    transform: rotate(90deg);
+}
+
+.text-blur {
+    color: #A0A0A0;
+}
+
+.pointer {
+    cursor: pointer;
+}
+
+span,
+div {
+    color: $base-text-color;
+}
+
+.w-120px {
+    width: 120px;
+}
+
+div.box-shadow {
+    box-shadow: 0px 0px 12px 0px rgba(0, 0, 0, 0.06);
+    padding: 10px 15px;
+}
+
+.label-title {
+    font-size: 12px;
+    color: #a0a0a0;
+}
+
+.title {
+    font-weight: 700;
+    font-size: 20px;
+    color: rgb(39, 105, 172);
+}
+
+.line-separator {
+    background: linear-gradient(270deg, #e5e5e5 17.88%, #005baa 100%);
+    height: 2px;
+    width: 100%;
+}
+
+.bg-blue-sky {
+    background: #eefbfc;
+}
+
+.bg-light-green {
+    background: #e5fced;
+}
+
+.label-value {
+    font-size: 14px;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+
+    >.col-md-3:nth-child(4n) {
+        border-right: none;
+    }
+}
+
+.row-gap-2 {
+    row-gap: 0.8rem;
+}
+
+.d-grid {
+    display: grid;
+}
+
+.grid-tc-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.shadow-md {
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.16);
+}
+
+display-data {
+    display: contents;
+}
+
+.theme-bcaf .bs-datepicker-head {
+    background-color: #ffffff;
+}
+
+.thead-bcaf {
+    background: #1469c7;
+    color: #ffffff;
+}
+
+.bs-datepicker-head * {
+    color: #717171;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.bs-datepicker-body {
+    border: 0;
+}
+
+.theme-bcaf .bs-datepicker-body table td span.selected,
+.theme-bcaf .bs-datepicker-body table td.selected span,
+.theme-bcaf .bs-datepicker-body table td span[class*='select-']:after,
+.theme-bcaf .bs-datepicker-body table td[class*='select-'] span:after {
+    background: #1469c7;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.bs-datepicker-body table.days td.active:not(.select-start):before,
+.bs-datepicker-body table.days td.in-range:not(.select-start):before,
+.bs-datepicker-body table.days span.active:not(.select-start):before,
+.bs-datepicker-body table.days span.in-range:not(.select-start):before {
+    background: rgba(208, 225, 244, 0.3);
+}
+
+.right-icon {
+    position: absolute;
+    right: 15px;
+}
+
+.div-button {
+    background-color: #005baa;
+    color: white !important;
+    border-radius: 120px;
+    padding: 4px;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+}
+
+.div-button:disabled {
+    background: none !important;
+    border: none;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.mobile-container {
+    margin: auto;
+    position: relative;
+    background: #f8fbff;
+    min-height: 100vh;
+}
+
+.with-title-header {
+    padding-top: 45px;
+}
+
+.striped {
+    border: solid 1px rgb(235, 235, 235);
+    border-radius: 10px;
+}
+
+div.striped>.title-section {
+    background-color: #f7f7f7 !important;
+}
+
+div.striped>div {
+    padding: 2px 0px;
+}
+
+div.striped>div:nth-child(odd) {
+    background: white;
+}
+
+div.striped>div:nth-child(even) {
+    background: #f7f7f7;
+}
+
+.flex-basis-unset {
+    flex-basis: unset !important;
+}
+
+.ckfield:has(checker-field) {
+    background: rgb(255, 230, 226) !important;
+    margin-bottom: 0.25rem !important;
+    margin-top: 0.25rem !important;
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+}
+
+.break-word {
+  word-break: break-word;
+}
+
+.rtr-8 {
+  border-top-right-radius: 8px;
+}
+
+.rtl-8 {
+  border-top-left-radius: 8px;
+}
+
+
+@media screen and (max-width: 576px) {
+    .account-header {
+        width: 100%;
+    }
+
+    .card-app,
+    .card-app-white {
+        width: 100%;
+    }
+}
+
+/**
+* * Slide Up / Down CSS
+*/
+.slide-up {
+    max-height: 0px;
+    width: -webkit-stretch;
+    width: stretch;
+    width: -moz-available;
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    background: #ffffff;
+    box-shadow: 0px -4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 20px 20px 0px 0px;
+    transition: ease-in 0.2s;
+    z-index: 1051; //bootstrap modal z-index + 1
+
+    .fixed-bottom-container {
+        display: none;
+    }
+
+    .slide-up-toggler {
+        width: 40px;
+        height: 8px;
+        margin: 10px auto;
+        cursor: pointer;
+        background: #e5e5e5;
+        border-radius: 4px;
+    }
+
+    .slide-up-content {
+        max-height: 40vh;
+        overflow-y: auto;
+        margin: 15px;
+
+        &.with-button {
+            max-height: 40vh;
+        }
+    }
+
+    &.show {
+        max-height: 70vh;
+        overflow-x: hidden;
+        transition: ease 0.5s;
+
+        &~.slide-up-backdrop {
+            visibility: visible;
+            display: block;
+            opacity: 0.6;
+            transition: ease-in 0.2s;
+        }
+    }
+
+    .slide-up-backdrop {
+        position: fixed;
+        inset: 0;
+        background: #000;
+        opacity: 0;
+        visibility: hidden;
+        transition: ease-in 0.2s;
+        z-index: 1050;
+    }
+
+}

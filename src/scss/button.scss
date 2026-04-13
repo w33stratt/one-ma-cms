@@ -1,0 +1,176 @@
+/**
+* *buttons
+*/
+
+.btn-img {
+    background: transparent;
+    border: none;
+}
+
+.bcaf-btn {
+  background: linear-gradient(180deg, #5097e6 0%, #15467c 125%);
+  box-shadow: 0px 2px 4px rgb(0 0 0 / 25%);
+  border-radius: 25px;
+  height: 50px;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 0 15px;
+  border: none;
+  color: #ffffff;
+}
+
+.btn-bcaf {
+    color: #ffffff;
+    font-weight: 700;
+    height: 50px;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 25px;
+    padding: 0 20px;
+
+    &.btn-create {
+        background: linear-gradient(180deg, #6cc68b 0%, #2bad58 125%);
+        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.25);
+        border-radius: 25px;
+    }
+
+    &.btn-bcaf-primary {
+        color: #ffffff;
+        border: none;
+        background: linear-gradient(180deg, #1469c7 0%, #0b4e98 125%);
+    }
+
+    &.btn-bcaf-danger {
+        color: #ffffff;
+        border: none;
+        background: linear-gradient(180deg, #e04c4c 0%, #df6363 125%);
+    }
+
+    &.btn-bcaf-green-outline {
+        color: rgba(25, 174, 76, 1);
+        background: linear-gradient(180deg, #ffffff 0%, #e4f8f9 100%);
+        border: none;
+    }
+
+    &.btn-bcaf-green {
+        color: #ffffff;
+        background: linear-gradient(180deg, #3db9cc 0%, #1896a9 125%);
+        border: none;
+        padding: 0 30px;
+    }
+
+    &.btn-bcaf-info {
+        color: #3db9cc;
+        border: 1px solid #3db9cc;
+        background: #ffffff;
+    }
+
+    &.btn-bcaf-loading {
+        color: #255b98;
+        background: #ffffff;
+        border: 1px solid #235996;
+        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.25);
+        pointer-events: none;
+    }
+
+    &.btn-bcaf-success {
+        color: #ffffff;
+        background: #2cb45b;
+        border: none;
+        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    &.btn-bcaf-outline {
+        color: #124db2;
+        background: #ffffff;
+        border: 1px solid #1469c7;
+        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    &.btn-bcaf-warning-outline {
+        color: rgba(255, 170, 87, 1);
+        background: #ffffff;
+        border: 1px solid rgba(255, 170, 87, 1);
+        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    &.btn-bcaf-danger-outline {
+        color: #ee5353;
+        background: #ffffff;
+        border: 1px solid #ee5353;
+        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    &.btn-bcaf-md {
+        height: 40px;
+        line-height: 40px;
+    }
+
+    &.btn-bcaf-sm {
+        font-size: 14px;
+        height: 30px;
+        line-height: 30px;
+    }
+
+    &.btn-bcaf-selfie-loading {
+        background: rgba(247, 247, 247, 0.5);
+        border: 1px solid #e5e5e5;
+        box-shadow: none;
+        line-height: 16px;
+
+        span {
+            color: #1469c7;
+            font-size: 12px;
+            font-family: 'Open Sans Regular', sans-serif;
+        }
+    }
+
+    &.btn-bcaf-selfie-success {
+        background: rgba(247, 247, 247, 0.5);
+        border: 1px solid #e5e5e5;
+        box-shadow: none;
+        line-height: 16px;
+
+        span {
+            color: #2cb45b;
+            font-size: 12px;
+            font-family: 'Open Sans Regular', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        // span:before {
+        //     content: url(../assets/icons/icon-success.svg);
+        //     width: 24px;
+        //     height: 24px;
+        //     display: flex;
+        //     position: relative;
+        //     top: 2px;
+        // }
+    }
+
+    &.btn-bcaf-selfie-failed {
+        background: rgba(247, 247, 247, 0.5);
+        border: 1px solid #e5e5e5;
+        box-shadow: none;
+        line-height: 16px;
+
+        span {
+            color: #df6363;
+            font-size: 12px;
+            font-family: 'Open Sans Regular', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        // span:before {
+        //     content: url(../assets/icons/icon-failed.svg);
+        //     width: 24px;
+        //     height: 24px;
+        //     display: flex;
+        //     position: relative;
+        //     top: 2px;
+        // }
+    }
+}

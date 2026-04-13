@@ -1,0 +1,210 @@
+<section class="border-0">
+    <app-card-placeholder [isTransparent]="true" *ngIf="dataLoading"></app-card-placeholder>
+    <div class="card box-shadow p-0 mb-2" *ngIf="!dataLoading">
+        <div class="card-body p-3">
+            <div class="text-bcaf-blue font-weight-bold fs-18">Matching Kendaraan</div>
+            <hr class="mb-3 mt-1">
+            <div class="d-flex flex-wrap matching-view-kendaraan">
+                <app-prescreening-watchlist-kendaraan></app-prescreening-watchlist-kendaraan>
+                <app-prescreening-asset-registry></app-prescreening-asset-registry>
+                <app-prescreening-m-survey-kendaraan></app-prescreening-m-survey-kendaraan>
+                <app-prescreening-sigma-approva></app-prescreening-sigma-approva>
+                <app-prescreening-sigma-financore></app-prescreening-sigma-financore>
+            </div>
+
+            <div class="text-bcaf-blue font-weight-bold fs-18 mb-1 mt-3">Showroom</div>
+            <hr class="mb-3 mt-1">
+            <div class="d-flex showroom-view">
+                <div>
+                    <span class="label-title">Branch Dealer : </span>
+                    <span class="fs-14">{{ data?.dealer.nameDealer }}</span>
+                    <span class="rating-badge">
+                        <img src="assets/icons/star.svg">
+                        <span class="fs-14">4.5</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="text-bcaf-blue font-weight-bold fs-18 mb-1 mt-3">Foto BPKB</div>
+            <hr class="mb-3 mt-1">
+            <div class="row">
+                <div class="col-6 col-md-6 col-lg-6">
+                    <div class="row">
+                        <div class="col-12 col-md-6 col-lg-6">
+                            <app-document-preview *ngIf="!loadingDoc" [imgSrc]="null" sizeClass="half"
+                                [previewOnly]="true">
+                            </app-document-preview>
+                            <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-6">
+                            <app-document-preview [imgSrc]="null" sizeClass="half" [previewOnly]="true">
+                            </app-document-preview>
+                            <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-6 col-lg-6">
+                    <div class="striped flex-basis-unset w-100 fs-12">
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="No. BPKB" field="nomorBPKB" [value]="data?.bpkb?.nomorBPKB"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="No. Polisi" field="nomorPolisi" [value]="data?.bpkb?.nomorPolisi"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="No. Mesin" field="nomorMesin" [value]="data?.bpkb?.nomorMesin"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-bcaf-blue font-weight-bold fs-18 mb-1 mt-3">Foto STNK, Faktur, & Form A</div>
+            <hr class="mb-3 mt-1">
+            <div class="row">
+                <div class="col-12 col-md-3 col-lg-3">
+                    <app-document-preview [imgSrc]="null" sizeClass="half" [previewOnly]="true">
+                    </app-document-preview>
+                    <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                    <div class="text-draft fw-600 fs-12">STNK - Pajak</div>
+                </div>
+                <div class="col-12 col-md-3 col-lg-3">
+                    <app-document-preview [imgSrc]="null" sizeClass="half" [previewOnly]="true">
+                    </app-document-preview>
+                    <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                    <div class="text-draft fw-600 fs-12">STNK - Kendaraan</div>
+                </div>
+                <div class="col-12 col-md-3 col-lg-3">
+                    <app-document-preview [imgSrc]="null" sizeClass="half" [previewOnly]="true">
+                    </app-document-preview>
+                    <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                    <div class="text-draft fw-600 fs-12">STNK - Faktur</div>
+                </div>
+                <div class="col-12 col-md-3 col-lg-3">
+                    <app-document-preview [imgSrc]="null" sizeClass="half" [previewOnly]="true">
+                    </app-document-preview>
+                    <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                    <div class="text-draft fw-600 fs-12">STNK - Form A</div>
+                </div>
+            </div>
+            <div class="row mt-4 flex-wrap">
+                <div class="col-6 col-md-6 col-lg-6">
+                    <div class="striped flex-basis-unset w-100 fs-12">
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="Merk" field="merk" [value]="data?.stnk?.merk"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="Model" field="model" [value]="data?.stnk?.model"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="Type" field="type" [value]="data?.stnk?.type"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="Nama Komersial/tipe 2" field="namaKomersial"
+                                [value]="data?.stnk?.namaKomersial" [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="Tahun Kendaraan" field="tahunKendaraan"
+                                [value]="data?.stnk?.tahunKendaraan" [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="Peruntukan Kendaraan" field="peruntukanKendaraan"
+                                [value]="data?.stnk?.peruntukanKendaraan" [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="Tujuan Penggunaan Kendaraan" field="tujuanPenggunaanKendaraan"
+                                [value]="data?.stnk?.tujuanPenggunaanKendaraan" [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="Warna" field="warna" [value]="data?.stnk?.warna"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-6 col-lg-6">
+                    <div class="striped flex-basis-unset w-100 fs-12">
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="Odometer" field="odometer" [value]="data?.stnk?.odometer"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="CC" field="cc" [value]="data?.stnk?.cc"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="Fuel" field="fuel" [value]="data?.stnk?.fuel"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="Jenis Mobil" field="jenisMobil" [value]="data?.stnk?.jenisMobil"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="BPKB Atas Nama" field="bpkbAtasNama" [value]="data?.stnk?.bpkbAtasNama"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="NIK" field="nik" [value]="data?.stnk?.nik"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="Hubungan dg. Konsumen" field="hubunganDenganKonsumen" [value]="data?.stnk?.hubunganDenganKonsumen"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-bcaf-blue font-weight-bold fs-18 mb-1 mt-3">Loan Data</div>
+            <hr class="mb-3 mt-1">
+            <div class="row">
+                <div class="col-6 col-md-6 col-lg-6">
+                    <div class="striped flex-basis-unset w-100 fs-12">
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="Indikatif Market Place" field="indikatifMarketPlace" [value]="data?.loan?.indikatifMarketPlace"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-6 col-lg-6">
+                    <div class="striped flex-basis-unset w-100 fs-12">
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="% DP" field="percentDP" [value]="data?.loan?.percentDP"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                        <div class="px-2 ckfield">
+                            <app-checker-field label="Nominal DP" field="nominalDP" [value]="data?.loan?.nominalDP"
+                                [rowStyle]="true">
+                            </app-checker-field>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

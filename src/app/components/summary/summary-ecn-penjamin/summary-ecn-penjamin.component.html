@@ -1,0 +1,115 @@
+<section class="border-0" id="inquiry-ecn-penjamin" *ngIf="!isLoading">
+    <div class="card box-shadow p-0 mb-2">
+        <div class="card-body p-3">
+            <div id="ecnPenjamin" class="mb-2">
+                <div class="text-bcaf-blue font-weight-bold fs-14">Data ECN</div>
+                <hr class="mb-3 mt-1">
+
+                <div class="row mb-3 row-gap-2">
+                    <app-display-data label="Nama" [value]="data.nama"></app-display-data>
+                    <app-display-data label="Hubungan Dengan Debitur" [value]="data.hubunganDenganKonsumen"></app-display-data>
+                    <app-display-data label="Alamat" [value]="data.alamat" className="col-12"></app-display-data>
+                    <app-display-data label="Kota/Kabupaten" [value]="data.kabupaten"></app-display-data>
+                    <app-display-data label="Kode Pos" [value]="data.kodePos"></app-display-data>
+                    <app-display-data label="No HP" value="{{ data.extension+' '+ data.nomor }}"></app-display-data>
+                </div>
+
+                <div id="cp-penjamin" class="mb-2">
+                    <div class="text-bcaf-blue font-weight-bold fs-14">Data Penjamin</div>
+                    <hr class="mb-3 mt-1">
+
+                    <ng-container>
+                        <div class="div-row-2 mb-3">
+                            <div class="my-1 column">
+                                <app-document-preview *ngIf="!loadingDoc" [sizeClass]="'half'" [imgSrc]="null"
+                                    [previewOnly]="true"></app-document-preview>
+                                <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                                <div class="text-draft fw-600 fs-12">KTP Penjamin</div>
+                            </div>
+                            <div class="my-1 column">
+                                <app-document-preview *ngIf="!loadingDoc" [sizeClass]="'half'" [imgSrc]="null"
+                                    [previewOnly]="true"></app-document-preview>
+                                <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                                <div class="text-draft fw-600 fs-12">KK Penjamin</div>
+                            </div>
+                        </div>
+                        <div class="row mb-3 row-gap-2">
+                            <app-display-data label="Nama Sesuai KTP" [value]="data.penjamin.nama"></app-display-data>
+                            <app-display-data label="Nama Tanpa Gelar" [value]="data.penjamin.namaTanpaGelar"></app-display-data>
+                            <app-display-data label="NIK" [value]="data.penjamin.nomorIdentitas"></app-display-data>
+                            <app-display-data label="Tempat Lahir"
+                                [value]="data.penjamin.tempatLahir"></app-display-data>
+                            <app-display-data label="Tanggal Lahir"
+                                [value]="data.penjamin.tanggalLahir"></app-display-data>
+                            <app-display-data label="Jenis Kelamin'"
+                                [value]="data.penjamin.jenisKelamin"></app-display-data>
+                            <app-display-data label="Alamat Tempat Tinggal Saat ini" [value]="data.penjamin.alamat?.alamat"
+                                className="col-12"></app-display-data>
+                            <app-display-data label="Kode Pos"
+                                [value]="data.penjamin.alamat.kodePos"></app-display-data>
+                            <app-display-data label="Provinsi"
+                                [value]="data.penjamin.alamat.provinsi"></app-display-data>
+                            <app-display-data label="Kota/Kabupaten"
+                                [value]="data.penjamin.alamat.kabupaten"></app-display-data>
+                            <app-display-data label="Kecamatan"
+                                [value]="data.penjamin.alamat.kecamatan"></app-display-data>
+                            <app-display-data label="Kelurahan"
+                                [value]="data.penjamin.alamat.kelurahan"></app-display-data>
+                            <app-display-data label="Status Pernikahan"
+                                [value]="data.penjamin.statusPerkawinan"></app-display-data>
+                            <app-display-data label="Pekerjaan" [value]="data.penjamin.pekerjaan"></app-display-data>
+                            <app-display-data label="Agama" [value]="data.penjamin.agamaName"></app-display-data>
+                            <app-display-data label="Hubungan Dengan Konsumen'"
+                                [value]="data.penjamin.hubunganDenganKonsumen"></app-display-data>
+                        </div>
+                    </ng-container>
+                </div>
+
+                <div id="cp-penjamin-pasangan" class="mb-2"
+                    *ngIf="data.penjamin.statusPerkawinan === 'Married'">
+                    <div class="text-bcaf-blue font-weight-bold fs-14">Data Pasangan Penjamin</div>
+                    <hr class="mb-3 mt-1">
+                    <ng-container>
+                        <div class="row mb-3">
+                            <app-display-data [label]="'Jenis Identitas Pasangan'"
+                                [value]="data.penjaminPasangan.tipeIdentitas"></app-display-data>
+                        </div>
+                        <div class="div-row-2 mb-3">
+                            <div class="my-1 column">
+                                <app-document-preview [sizeClass]="'half'" [imgSrc]="null"
+                                    [previewOnly]="true"></app-document-preview>
+                                <div class="text-draft fw-600 fs-12">Identitas Pasangan</div>
+                            </div>
+                        </div>
+                        <div class="row mb-3 row-gap-2">
+                            <app-display-data label="Nama Sesuai KTP" [value]="data.penjaminPasangan.nama"></app-display-data>
+                            <app-display-data label="Nama Tanpa Gelar" [value]="data.penjaminPasangan.namaTanpaGelar"></app-display-data>
+                            <app-display-data label="No. Identitas"
+                                [value]="data.penjaminPasangan.nomorIdentitas"></app-display-data>
+                            <app-display-data label="Tempat Lahir"
+                                [value]="data.penjaminPasangan.tempatLahir"></app-display-data>
+                            <app-display-data label="Tanggal Lahir'"
+                                [value]="data.penjaminPasangan.tanggalLahir"></app-display-data>
+                            <app-display-data label="Jenis Kelamin"
+                                [value]="data.penjaminPasangan.jenisKelamin"></app-display-data>
+                            <app-display-data label="Alamat" [value]="data.penjaminPasangan.alamat?.alamat"
+                                className="col-12"></app-display-data>
+                            <app-display-data label="Kode Pos"
+                                [value]="data.penjaminPasangan.alamat.kodePos"></app-display-data>
+                            <app-display-data label="Provinsi"
+                                [value]="data.penjaminPasangan.alamat.provinsi"></app-display-data>
+                            <app-display-data label="Kota/Kabupaten"
+                                [value]="data.penjaminPasangan.alamat.kabupaten"></app-display-data>
+                            <app-display-data label="Kecamatan"
+                                [value]="data.penjaminPasangan.alamat.kecamatan"></app-display-data>
+                            <app-display-data label="Kelurahan"
+                                [value]="data.penjaminPasangan.alamat.kelurahan"></app-display-data>
+                            <app-display-data label="Pekerjaan" [value]="data.penjaminPasangan.pekerjaan"></app-display-data>
+                            <app-display-data label="Agama" [value]="data.penjaminPasangan.agamaName"></app-display-data>
+                        </div>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

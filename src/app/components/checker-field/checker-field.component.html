@@ -1,0 +1,13 @@
+<div class="d-flex justify-content-between break-word p-1"
+    [ngClass]="{'is-modified': isModified, 'flex-column align-items-end': valueType === 'image'}">
+
+    <div *ngIf="valueType !== 'image'" class="checker-row">
+        <div class="checker-label text-muted fs-12">{{ label }}</div>
+        <div class="checker-value fs-14">{{ value ? ( value.toString() | uppercase ) : '-' }}</div>
+    </div>
+
+    <div *ngIf="valueType === 'image'" class="w-100">
+        <app-document-preview [rotateButton]="true" [previewOnly]="true" [imgSrc]="value"
+            [sizeClass]="'large'"></app-document-preview>
+    </div>
+</div>

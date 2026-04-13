@@ -1,0 +1,26 @@
+<section id="engineScoring" class="border-0">
+    <div class="card-status mb-2">
+        <div class="status-text">
+            <div>Engine Scoring</div>
+            <div class="lh-1">
+                <ng-container *ngIf="data?.scoring?.statusBackgroundMatching === 'DONE'">
+                    <span *ngIf="data?.scoring?.passed && data?.scoring?.finalResult?.includes('Approve')"
+                        class="font-weight-bold text-success">
+                        {{ data?.scoring?.finalResult }}
+                    </span>
+                    <span
+                        *ngIf="data?.scoring?.passed && data?.scoring?.finalResult?.includes('Reguler') || data?.scoring?.finalResult?.includes('NO HIT')"
+                        class="font-weight-bold text-warning">
+                        {{ data?.scoring?.finalResult }}
+                    </span>
+                    <span *ngIf="data?.scoring?.passed && data?.scoring?.finalResult?.includes('Reject')"
+                        class="font-weight-bold text-danger">
+                        {{ data?.scoring?.finalResult }}
+                    </span>
+                </ng-container>
+            </div>
+        </div>
+        <app-prescreening-status class="d-flex" [status]="data?.scoring?.statusBackgroundMatching"
+            [passed]="data?.scoring?.passed"></app-prescreening-status>
+    </div>
+</section>

@@ -1,0 +1,20 @@
+<div class="modal-content rounded shadow-sm border-0">
+    <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title w-100 text-center fw-bold text-secondary fs-16">
+            Asset Registry
+        </h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="close()">
+            <img src="assets/icons/close-btn.svg" alt="close" />
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="p-3">            
+            <p class="text-danger mb-1">
+                Dijaminkan di {{ assetRegistry?.lembaga }}
+            </p>
+            <p class="fw-semibold mb-0">
+                {{ assetRegistry?.nama }}
+            </p>
+        </div>
+    </div>
+</div>

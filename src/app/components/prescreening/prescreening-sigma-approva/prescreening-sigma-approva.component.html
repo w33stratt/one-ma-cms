@@ -1,0 +1,24 @@
+<section id="sigmaApprova" class="border-0">
+    <div class="card-status mb-2">
+        <div class="status-text flex-grow-1">
+            <div class="d-flex justify-content-between">
+                <div>Approva</div>
+            </div>
+            <div class="lh-1">
+                <div *ngIf="data?.sigmaApprova?.status === 'DONE'" class="fs-10">
+                    <span *ngIf="data?.sigmaApprova?.passed" class="font-weight-bold text-success">{{
+                        data?.sigmaApprova?.reason
+                        }}
+                    </span>
+                    <span *ngIf="!data?.sigmaApprova?.passed" class="font-weight-bold text-danger">{{
+                        data?.sigmaApprova?.reason }}</span>
+                    <span *ngIf="!data?.sigmaApprova?.passed" class="ml-1 fs-10 font-weight-bold text-primary">
+                        <a (click)="openDetail()">Lihat Detail</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <app-prescreening-status class="d-flex" [status]="data?.sigmaApprova?.status"
+            [passed]="data?.sigmaApprova?.passed"></app-prescreening-status>
+    </div>
+</section>

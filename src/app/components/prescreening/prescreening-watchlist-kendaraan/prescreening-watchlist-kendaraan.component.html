@@ -1,0 +1,22 @@
+<section id="watchlistKendaraan" class="border-0">
+    <div class="card-status mb-2">
+        <div class="status-text flex-grow-1">
+            <div class="d-flex justify-content-between">
+                <div>Watchlist Kendaraan</div>
+            </div>
+            <div class="lh-1">
+                <span *ngIf="data?.watchlistKendaraan?.status === 'DONE'" class="fs-10">
+                    <span *ngIf="data?.watchlistKendaraan?.passed" class="font-weight-bold text-success">{{
+                        data?.watchlistKendaraan?.reason }}</span>
+                    <span *ngIf="!data?.watchlistKendaraan?.passed" class="font-weight-bold text-danger">{{
+                        data?.watchlistKendaraan?.reason }}</span>
+                    <span *ngIf="!data?.watchlistKendaraan?.passed" class="ml-1 fs-10 font-weight-bold text-primary">
+                        <a (click)="openDetail()">Lihat Detail</a>
+                    </span>
+                </span>
+            </div>
+        </div>
+        <app-prescreening-status class="d-flex" [status]="data?.watchlistKendaraan?.status"
+            [passed]="data?.watchlistKendaraan?.passed"></app-prescreening-status>
+    </div>
+</section>

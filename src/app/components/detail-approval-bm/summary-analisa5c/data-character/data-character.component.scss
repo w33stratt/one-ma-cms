@@ -1,0 +1,30 @@
+.credit-summary {
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+    color: #444;
+    background: linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(to right, #29b6d8, #00a4d8) border-box;
+    border: 2px solid transparent;
+
+    .title {
+        color: #00a4d8;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    ul li {
+        font-size: 14px;
+        margin-bottom: 4px;
+        line-height: 1.4;
+
+        b {
+            font-weight: 600;
+            color: #000;
+        }
+
+        .highlight {
+            color: #e67300;
+        }
+    }
+}

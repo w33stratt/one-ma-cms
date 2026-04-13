@@ -1,0 +1,63 @@
+.matching-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    font-size: 14px;
+
+    h6 {
+        font-size: 20px;
+    }
+
+    .btn-close {
+        position: absolute;
+        top: -2px;
+        right: 8px;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+
+        img {
+            width: 22px;
+            height: 22px;
+            display: block;
+        }
+    }
+
+    p {
+        font-size: 14px;
+        margin-bottom: 0.75rem;
+    }
+
+    .app-id {
+        color: #0056b3;
+        font-weight: 600;
+    }
+
+    .table {
+
+        th,
+        td {
+            vertical-align: middle;
+            font-size: 14px;
+            padding: 8px;
+        }
+
+        thead {
+            color: #fff;
+            font-weight: 600;
+
+            th {
+                text-align: center;
+            }
+
+            th:first-child {
+                text-align: left;
+            }
+        }
+
+        .keterangan-cell {
+            color: #0056b3;
+            font-weight: 600;
+        }
+    }
+}

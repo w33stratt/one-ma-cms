@@ -1,0 +1,17 @@
+<div class="stepper-container">
+  <ng-container *ngIf="!loading">
+    <div class="step-item" [ngClass]="{'active': step.active}"
+      *ngFor="let step of steps; let first = first; let i = index">
+      <div *ngIf="!first" class="step-connector">
+        <div class="step-connector-filler"></div>
+      </div>
+      <div class="step-data">
+        <button class="step-icon btn-img" (click)="setActiveStep(i)">
+          <img *ngIf="!step.active" [src]="step.icon" alt="" srcset="">
+          <img *ngIf="step.active" [src]="step.icon_active" alt="" srcset="">
+        </button>
+        <div class="step-label">{{step.label}}</div>
+      </div>
+    </div>
+  </ng-container>
+</div>

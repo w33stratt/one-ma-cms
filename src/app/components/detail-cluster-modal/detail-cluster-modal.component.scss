@@ -1,0 +1,53 @@
+.cluster-modal {
+    padding: 8px 12px;
+    position: relative;
+
+    .modal-header {
+        padding: 0;
+        margin-bottom: 4px;
+
+        h6 {
+            font-size: 16px;
+            color: #1469c7;
+        }
+
+        .btn-close {
+            position: absolute;
+            top: -2px;
+            right: 8px;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+
+            img {
+                width: 22px;
+                height: 22px;
+                display: block;
+            }
+        }
+    }
+
+    hr {
+        border: 0;
+        border-top: 1px solid #e5e5e5;
+    }
+
+    .row {
+        font-size: 14px;
+
+        .text-secondary {
+            color: #6c757d !important;
+        }
+
+        .fw-bold {
+            color: #333;
+        }
+    }
+
+    .cluster-box {
+        background-color: #EEFBFC;
+        border-radius: 6px;
+        padding: 12px 0;
+        font-size: 18px;
+    }
+}

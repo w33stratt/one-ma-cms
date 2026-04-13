@@ -1,0 +1,57 @@
+@if (display === 'column') {
+<div class="{{ className }}">
+    <div class="label-title {{ labelClass }}">{{ label }}</div>
+    @if (sublabel) {
+    <div class="label-title">{{ sublabel }}</div>
+    }
+    <div class="label-value {{ valueClass }}">
+        <!-- Prefix -->
+        <ng-container *ngIf="prefixTpl; else prefixText">
+            <ng-container *ngTemplateOutlet="prefixTpl"></ng-container>
+        </ng-container>
+        <ng-template #prefixText>{{ prefix }}</ng-template>
+        <!-- Value -->
+        {{ value | defaultDisplay }}
+        <!-- Suffix -->
+        <ng-container *ngIf="suffixTpl; else suffixText">
+            <ng-container *ngTemplateOutlet="suffixTpl"></ng-container>
+        </ng-container>
+        <ng-template #suffixText>{{ suffix }}</ng-template>
+    </div>
+</div>
+}
+
+@if (display === 'inline') {
+<div class="d-flex gap-1 p-1">
+    <div class="text-blur flex-shrink-0 fs-12 text-break">{{ label }}</div>
+    @if (sublabel) {
+    <div class="label-title">{{ sublabel }}</div>
+    }
+    <div class="fs-12 font-weight-bold {{ valueClass }}">
+        <!-- Prefix -->
+        <ng-container *ngIf="prefixTpl; else prefixText">
+            <ng-container *ngTemplateOutlet="prefixTpl"></ng-container>
+        </ng-container>
+        <ng-template #prefixText>{{ prefix }}</ng-template>
+        <!-- Value -->
+        {{ value | defaultDisplay }}
+        <!-- Suffix -->
+        <ng-container *ngIf="suffixTpl; else suffixText">
+            <ng-container *ngTemplateOutlet="suffixTpl"></ng-container>
+        </ng-container>
+        <ng-template #suffixText>{{ suffix }}</ng-template>
+    </div>
+</div>
+}
+
+@if (display === 'cluster') {
+<div class="{{ className }}">
+    <div class="label-title text-center {{ labelClass }}">{{ label }}</div>
+    @if (sublabel) {
+    <div class="label-title text-center">{{ sublabel }}</div>
+    }
+    <div class="cluster-box text-center p-3 mt-1">
+        <div class="cluster-value">{{ value | defaultDisplay }}</div>
+    </div>
+</div>
+}

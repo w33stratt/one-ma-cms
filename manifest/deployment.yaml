@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: fe-mobile-approval
+spec:
+    strategy:
+        type: RollingUpdate
+    selector:
+        matchLabels:
+            app: fe-mobile-approval
+    replicas: 1
+    template:
+        metadata:
+            labels:
+                app: fe-mobile-approval
+        spec:
+            containers:
+                - name: fe-mobile-approval
+                  image: __IMAGE__:__VERSION__
+                  ports:
+                      - containerPort: 4200
+                  imagePullPolicy: IfNotPresent
+            nodeSelector:
+              app: shareapp
+            restartPolicy: Always
+            imagePullSecrets:
+                - name: onemacred 

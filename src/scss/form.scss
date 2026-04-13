@@ -1,0 +1,558 @@
+input[type='radio']:disabled+span.checkmark {
+  background: #d5d5d5;
+}
+
+.relative-container {
+  position: relative;
+
+  input:not([type='file']) {
+    height: 50px;
+    font-size: 0.9rem;
+    padding-top: 20px !important;
+    font-weight: 600 !important;
+    box-shadow: inset 0px 0px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  input.no-label[bsdatepicker] {
+    padding-top: 0 !important;
+    font-weight: normal !important;
+  }
+
+  textarea {
+    border-radius: 8px !important;
+    padding-top: 20px !important;
+    font-weight: 600 !important;
+    box-shadow: inset 0px 0px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  textarea+.placeholder,
+  input+.placeholder {
+    position: absolute;
+    font-size: 14px;
+    top: calc(25px - 10px);
+    left: 13px;
+    color: #a0a0a0;
+    transition: 0.1s ease all;
+    pointer-events: none;
+  }
+
+  .rule-info {
+    color: #a0a0a0;
+  }
+
+  textarea:focus+.placeholder,
+  input:focus+.placeholder,
+  textarea.has-value+.placeholder,
+  input.has-value+.placeholder {
+    top: 5px;
+    font-size: 12px;
+
+    .rule-info {
+      display: none;
+    }
+  }
+}
+
+.is-required:after {
+  content: '*';
+  color: red;
+  font-size: 15px;
+}
+
+.dp-container {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  height: 50px; // *all input height on application is 50px
+
+  input {
+    width: 100%;
+    // position: absolute;
+  }
+
+  input:disabled~.dp-icon {
+    pointer-events: none;
+  }
+
+  input+.placeholder {
+    position: absolute;
+    font-size: 14px;
+    top: 15px;
+    left: 13px;
+    color: #a0a0a0;
+    transition: 0.1s ease all;
+    pointer-events: none;
+  }
+
+  input.has-value+.placeholder {
+    top: 5px;
+    font-size: 12px;
+  }
+
+  a {
+    position: absolute;
+    top: calc(25px - 12px);
+    right: 15px;
+  }
+}
+
+.invalid-feedback {
+  margin-top: 0 !important;
+}
+
+/**
+* *override bootstrap calendar css
+*/
+.form-control {
+  border: 1px solid #ededed;
+}
+
+.bs-datepicker {
+  border-radius: 8px;
+}
+
+/* Custom checkbox */
+.cb-container {
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  cursor: pointer;
+  font-size: 14px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  min-height: 20px;
+
+  /* Hide the browser's default checkbox */
+  input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+  }
+
+  /* Create a custom checkbox */
+  .checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 20px;
+    width: 20px;
+    background-color: #ffffff;
+    box-shadow: inset 0px 1px 4px rgb(0 0 0 / 25%);
+    border-radius: 4px;
+  }
+
+  &.rectangular {
+    width: 46px;
+
+    .checkmark {
+      width: 46px;
+
+      &:after {
+        width: 46px;
+      }
+    }
+  }
+
+  /* On mouse-over, add a grey background color */
+  &:hover input~.checkmark {
+    background-color: #f2f2f2;
+  }
+
+  /* When the checkbox is checked, add a blue background */
+  input:checked~.checkmark {
+    background-color: #1469c7;
+  }
+
+  /* Show the checkmark when checked */
+  input:checked~.checkmark:after {
+    display: block;
+  }
+
+  /* Create the checkmark/indicator (hidden when not checked) */
+  /* Style the checkmark/indicator */
+  .checkmark:after {
+    position: absolute;
+    display: none;
+    left: 0px;
+    top: 0px;
+    width: 20px;
+    height: 20px;
+    content: 'L';
+    color: white;
+    text-align: center;
+    transform: scaleX(-1) rotate(-35deg);
+    font-weight: 700;
+  }
+
+  input:disabled~.checkmark {
+    background-color: #bbbbbb;
+    box-shadow: none;
+  }
+}
+
+/* Custom Radio Button */
+.rb-container {
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  cursor: pointer;
+  font-size: 14px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+
+  /* Hide the browser's default radio button */
+  input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    right: 35px;
+  }
+
+  /* Create a custom radio button */
+  .checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 20px;
+    width: 20px;
+    background-color: #fff;
+    border-radius: 50%;
+    box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  /* On mouse-over, add a grey background color */
+  &:hover input~.checkmark {
+    background-color: #f2f2f2;
+  }
+
+  /* When the radio button is checked, add a blue background */
+  input:checked~.checkmark {
+    background-color: #1469c7 !important;
+  }
+
+  /* Show the indicator (dot/circle) when checked */
+  input:checked~.checkmark:after {
+    display: block;
+  }
+
+  /* Create the indicator (the dot/circle - hidden when not checked) */
+  /* Style the indicator (dot/circle) */
+  .checkmark:after {
+    left: 0px;
+    top: 0px;
+    width: 20px;
+    height: 20px;
+    border: 3px solid white;
+    border-radius: 50%;
+    content: '';
+    position: absolute;
+    display: none;
+  }
+}
+
+.select-item {
+  cursor: pointer;
+  position: relative;
+}
+
+.select-item.disabled {
+  cursor: default;
+  pointer-events: none;
+  color: #ddd !important;
+  text-decoration: line-through;
+}
+
+.input-with-icon {
+  position: relative;
+
+  input {
+    padding-top: 5px !important;
+    box-shadow: inset 0px 0px 6px rgba(0, 0, 0, 0.1);
+    border: none;
+    font-size: 14px;
+    font-weight: normal !important;
+
+    &.start {
+      padding-left: 50px;
+    }
+
+    &.end {
+      padding-right: 35px;
+    }
+  }
+
+  fa-icon,
+  img {
+    position: absolute;
+    z-index: 1;
+
+    &.start {
+      top: 14px;
+      left: 20px;
+    }
+
+    &.end {
+      top: 14px;
+      right: 30px;
+    }
+  }
+
+  .btn-clear {
+    position: absolute;
+    z-index: 1;
+
+    &.start {
+      top: 18px;
+      right: 28px;
+    }
+  }
+
+  #search {
+    height: 40px;
+    border-radius: 8px !important;
+    font-weight: 400 !important;
+    box-shadow: 0px 0px 6px 0px #0000001a inset;
+  }
+
+  #search~fa-icon.start {
+    top: 8px !important;
+  }
+}
+
+.single-upload-container {
+  width: 200px;
+  height: 70px;
+  border: 1px dashed #e5e5e5;
+  box-shadow: 0px 4px 4px rgb(0 0 0 / 16%);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  position: relative;
+}
+
+.hidden-upload {
+  position: absolute;
+  width: 100%;
+  height: 100% !important;
+  opacity: 0;
+}
+
+.not-first-review {
+  div.is-modified {
+    background: #ffefdb !important;
+    border-radius: 5px;
+  }
+
+  div.has-note {
+    background: rgb(255 230 226) !important;
+  }
+}
+
+div.field-group.has-note {
+  border: 1px solid rgba(255, 34, 0, 1);
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 0 2px;
+}
+
+div.label-group.is-invalid span.checkmark {
+  border: 1px solid red;
+}
+
+div.label-group.has-note {
+  background: rgba(255, 244, 244, 1);
+  padding: 0 2px;
+}
+
+div.doc-container.has-note {
+  border: 1px solid rgba(255, 34, 0, 1);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.nav-item.has-note {
+  background: rgba(255, 244, 244, 1);
+
+  span {
+    color: rgba(255, 34, 0, 1) !important;
+  }
+}
+
+.nav-item.is-modified {
+  background: #ffefdb !important;
+
+  &.has-note {
+    background: rgb(255, 244, 244) !important;
+  }
+
+  span {
+    color: #f59f00;
+    font-weight: bold;
+  }
+}
+
+span.has-note {
+  background: rgba(255, 244, 244, 1);
+}
+
+div-select.has-note>div,
+button.has-note {
+  border: 1px solid rgba(255, 34, 0, 1) !important;
+}
+
+.bm-field-container>div.is-modified {
+  border: 1px solid rgba(252, 142, 11, 1);
+  border-radius: 8px;
+  padding: 5px;
+
+  &.has-note {
+    border: 1px solid rgba(255, 34, 0, 1);
+  }
+}
+
+.column .bm-field-container>div.is-modified {
+  padding: 2px;
+
+  .matching-card {
+    margin-bottom: 0 !important;
+  }
+}
+
+.matching-content .bm-field-container>div.is-modified {
+  padding: 2px;
+}
+
+.bm-field-container>div.has-note {
+  border: 1px solid red;
+  border-radius: 8px;
+  padding: 5px;
+}
+
+.column .bm-field-container>div.has-note {
+  padding: 2px;
+}
+
+.matching-content .bm-field-container>div.has-note {
+  padding: 2px;
+
+  .matching-card {
+    margin-bottom: 0 !important;
+  }
+}
+
+.bm-field-container:has(.group.has-note) {
+  padding: 0 15px !important;
+}
+
+.bm-field-container:has(.group.is-modified) {
+  padding: 0 15px !important;
+}
+
+.bm-field-container .group.has-note .first-col,
+.bm-field-container .group.is-modified .first-col {
+  padding-left: 0 !important;
+}
+
+div.select.is-modified,
+textarea.is-modified,
+input.is-modified {
+  outline: 1px solid rgba(252, 142, 11, 1);
+
+  &.has-note {
+    outline: 1px solid rgba(255, 34, 0, 1);
+  }
+}
+
+div.select.has-note,
+textarea.has-note,
+input.has-note {
+  outline: 1px solid rgba(255, 34, 0, 1);
+}
+
+.matching-card.has-note {
+  border: 1px solid rgba(255, 34, 0, 1) !important;
+  margin-bottom: 5px !important;
+}
+
+.relative-container:has(div.matching-card.has-note) {
+  margin-bottom: 0.5rem !important;
+}
+
+.document-preview.is-modified {
+  border: 2px !important;
+  border-style: solid !important;
+  border-color: #ffefdb !important;
+}
+
+.is-invalid .rb-container span.checkmark {
+  border: 1px solid red;
+}
+
+.input-with-icon {
+    position: relative;
+
+    input {
+        padding-top: 5px !important;
+        box-shadow: inset 0px 0px 6px rgba(0, 0, 0, 0.1);
+        border: none;
+        font-size: 14px;
+        font-weight: normal !important;
+
+        &.start {
+            padding-left: 50px;
+        }
+
+        &.end {
+            padding-right: 35px;
+        }
+    }
+
+    fa-icon,
+    img {
+        position: absolute;
+        z-index: 1;
+
+        &.start {
+            top: 14px;
+            left: 20px;
+        }
+
+        &.end {
+            top: 14px;
+            right: 30px;
+        }
+    }
+
+    .btn-clear {
+        position: absolute;
+        z-index: 1;
+
+        &.start {
+            top: 18px;
+            right: 28px;
+        }
+    }
+
+    #search {
+        height: 40px;
+        border-radius: 8px !important;
+        font-weight: 400 !important;
+        box-shadow: 0px 0px 6px 0px #0000001a inset;
+    }
+
+    #search~fa-icon.start {
+        top: 8px !important;
+    }
+}
+
+.form-control {
+  border: 1px solid #ededed;
+}

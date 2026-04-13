@@ -1,0 +1,58 @@
+<div class="modal-body">
+    <div class="modal-header border-0 pb-0">
+        <div class="mb-2 upload-title">
+            <img *ngIf="icon === 'error'" src="../assets/icons/info-error.svg" alt="" class="mr-1">
+            <img *ngIf="icon === 'warning'" src="../assets/icons/info-warning.svg" alt="" class="mr-1">
+            <h5 class="modal-title text-center">{{ title }}</h5>
+        </div>
+        <button type="button" class="btn-close" aria-label="Close" (click)="close()">
+            <img src="assets/icons/close-btn.svg" alt="close" />
+        </button>
+    </div>
+    <ng-container *ngIf="data">
+        <!-- FOR DETAIL KYC -->
+        <div *ngIf="type === 'kyc'" [ngClass]="{ 'm-3 border shadow br-8 pb-1': isChecker }">
+            <table class="table table-sm table-striped table-borderless table-kyc mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col" class="w-50 head"></th>
+                        <th scope="col" class="head" [ngClass]="!!data?.pasangan ? 'w-25' : 'w-50'">Konsumen</th>
+                        <th scope="col" class="w-25 head" *ngIf="data?.pasangan">Pasangan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="head">Nama</td>
+                        <td><img class="icon" [src]="checkStatus(data?.konsumen?.nama === 'MATCH' )" alt=""></td>
+                        <td *ngIf="data?.pasangan"><img class="icon"
+                                [src]="checkStatus(data?.pasangan?.nama === 'MATCH')" alt=""></td>
+                    </tr>
+                    <tr>
+                        <td class="head">NIK</td>
+                        <td><img class="icon" [src]="checkStatus(data?.konsumen?.nik)" alt=""></td>
+                        <td *ngIf="data?.pasangan"><img class="icon" [src]="checkStatus(data?.pasangan?.nik)" alt="">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="head">Tanggal Lahir</td>
+                        <td><img class="icon" [src]="checkStatus(data?.konsumen?.tanggalLahir)" alt=""></td>
+                        <td *ngIf="data?.pasangan"><img class="icon" [src]="checkStatus(data?.pasangan?.tanggalLahir)"
+                                alt=""></td>
+                    </tr>
+                    <tr>
+                        <td class="head">Tempat Lahir</td>
+                        <td><img class="icon" [src]="checkStatus(data?.konsumen?.tempatLahir)" alt=""></td>
+                        <td *ngIf="data?.pasangan"><img class="icon" [src]="checkStatus(data?.pasangan?.tempatLahir)"
+                                alt=""></td>
+                    </tr>
+                    <tr>
+                        <td class="head">Alamat</td>
+                        <td><img class="icon" [src]="checkStatus(data?.konsumen?.tanggalLahir)" alt=""></td>
+                        <td *ngIf="data?.pasangan"><img class="icon" [src]="checkStatus(data?.pasangan?.tanggalLahir)"
+                                alt=""></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </ng-container>
+</div>

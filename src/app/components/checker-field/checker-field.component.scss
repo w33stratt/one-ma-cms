@@ -1,0 +1,35 @@
+.tooltip {
+  pointer-events: all !important;
+}
+
+.tooltip-inner {
+  background-color: #ffffff;
+}
+
+.checker-row {
+  display: grid;
+  grid-template-columns: 200px 1fr; /* 200px untuk label, 1fr untuk value */
+  align-items: center;
+  padding: 6px 0;
+  column-gap: 12px; /* jarak antar kolom */
+}
+
+.checker-label {
+  text-align: left;
+  white-space: break-word; /* biar label tidak pindah baris */
+}
+
+.checker-value {
+  text-align: left;
+  word-break: break-word; /* biar value panjang bisa turun baris */
+}
+
+@media (max-width: 576px) {
+  .checker-row {
+    grid-template-columns: 1fr; /* jadi satu kolom di mobile */
+  }
+
+  .checker-label {
+    margin-bottom: 4px;
+  }
+}

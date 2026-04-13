@@ -1,0 +1,19 @@
+.label-title {
+    font-size: 12px;
+}
+
+.label-value {
+    font-size: 12px;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+@media (max-width: 576px) {
+    .label-title {
+        font-size: 9px;
+    }
+
+    .label-value {
+        font-size: 9px;
+    }
+}

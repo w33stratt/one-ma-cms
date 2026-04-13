@@ -1,0 +1,13 @@
+<div [id]="id" class="deleted-document">
+  <div class="document-preview {{sizeClass}} d-flex flex-column">
+    <div class="doc-img-container">
+      <img class="img-placeholder" src="./assets/img/deleted-image.svg" alt="File Deleted" />
+    </div>
+  </div>
+  <div *ngIf="docName">
+    <span class="fs-12 is-required"
+      *ngIf="!['other','OTHER'].includes(docName)">{{docName.split('_').join(' ')}}</span>
+    <span class="fs-12 is-required text-lowercase text-break-all"
+      *ngIf="['other','OTHER'].includes(docName) && desc">other-{{desc}}</span>
+  </div>
+</div>

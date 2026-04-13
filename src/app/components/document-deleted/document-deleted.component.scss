@@ -1,0 +1,60 @@
+.document-preview {
+  width: 100%;
+  min-width: 94px;
+  height: 195px;
+  background: rgb(255, 230, 226);
+  border: 1px dashed #e5e5e5;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+
+  &.half {
+    height: 94px;
+  }
+
+  &.square-small {
+    width: 94px;
+    height: 94px;
+  }
+
+  &.large {
+    height: 400px;
+
+    .doc-img-container {
+      min-width: 400px;
+    }
+  }
+
+  &.is-invalid {
+    border: 1px solid #dc3545;
+  }
+
+  .doc-img-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+
+    .image-container {
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .doc-image {
+    width: auto;
+    height: 100%;
+  }
+}
+
+.deleted-document.has-note {
+  border: 1px solid rgb(255, 34, 0);
+  border-radius: 8px;
+  padding: 2px;
+}

@@ -1,0 +1,247 @@
+<div class="mobile-container with-title-search-header">
+    <div class="fixed-top-container">
+        <title-header [menu]="{ title: 'Detail M Survey Kendaraan', link: backLink }"></title-header>
+    </div>
+    <div class="card-body">
+        <div class="fw-bold fs-16 text-bcaf-blue">Penilaian Akhir</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb row-gap-2">
+            <app-display-data className="col-12" label="Penilaian Akhir Maskapai"
+                [value]="penilainAkhir.penilainAkhir"></app-display-data>
+        </div>
+        <div class="fw-bold fs-16 text-bcaf-blue mt-4">Info Survei Kendaraan</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb-3 row-gap-2">
+            <app-display-data className="col-6" label="Nama Maskapai"
+                [value]="infoSurveyKendaraan.namaMaskapai"></app-display-data>
+            <app-display-data className="col-6" label="Tanggal Survey"
+                [value]="infoSurveyKendaraan.tanggalSurvey"></app-display-data>
+            <app-display-data className="col-6" label="Jam Survey"
+                [value]="infoSurveyKendaraan.jamSurvey"></app-display-data>
+            <app-display-data className="col-6" label="Status Survey"
+                [value]="infoSurveyKendaraan.statusSurvey"></app-display-data>
+            <app-display-data className="col-12" label="Lokasi Survey"
+                [value]="infoSurveyKendaraan.lokasiSurvey"></app-display-data>
+            <app-display-data className="col-12" label="Alamat Survey"
+                [value]="infoSurveyKendaraan.alamatSurvey"></app-display-data>
+            <app-display-data className="col-6" label="Keterangan Tambahan"
+                [value]="infoSurveyKendaraan.keteranganTambahan"></app-display-data>
+            <app-display-data className="col-6" label="Jarak Tempuh"
+                [value]="infoSurveyKendaraan.jarakTempuh"></app-display-data>
+            <app-display-data className="col-6" label="Kondisi mesin saat starter pertama"
+                [value]="infoSurveyKendaraan.kondisiMesin"></app-display-data>
+            <app-display-data className="col-6" label="Kondisi interior secara keseluruhan"
+                [value]="infoSurveyKendaraan.kondisiInterior"></app-display-data>
+            <app-display-data className="col-6" label="Kondisi mobil keseluruhan"
+                [value]="infoSurveyKendaraan.kondisiMobil"></app-display-data>
+            <app-display-data className="col-6" label="No. rangka & no. mesin ada bekas ketrikan"
+                [value]="infoSurveyKendaraan.noRangka"></app-display-data>
+        </div>
+        <div class="fw-bold fs-16 text-bcaf-blue mt-4">Data Kendaraan</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb-3 row-gap-2">
+            <app-display-data className="col-6" label="Merk/Type" [value]="dataKendaraan.merk"></app-display-data>
+            <app-display-data className="col-6" label="No. Polisi" [value]="dataKendaraan.noPolisi"></app-display-data>
+            <app-display-data className="col-6" label="Tahun" [value]="dataKendaraan.tahun"></app-display-data>
+            <app-display-data className="col-6" label="No Rangka" [value]="dataKendaraan.noRangka"></app-display-data>
+            <app-display-data className="col-12" label="No Mesin" [value]="dataKendaraan.noMesin"></app-display-data>
+            <app-display-data className="col-12" label="Warna" [value]="dataKendaraan.warna"></app-display-data>
+            <app-display-data className="col-6" label="Transmisi" [value]="dataKendaraan.transmisi"></app-display-data>
+            <app-display-data className="col-6" label="Bahan Bakar"
+                [value]="dataKendaraan.bahanBakar"></app-display-data>
+        </div>
+        <div class="fw-bold fs-16 text-bcaf-blue mt-4">Surat Kendaraan</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb-3 row-gap-2">
+            <div class="col-6 mb-2" *ngFor="let doc of suratKendaraan">
+                <div class="d-flex align-items-center">
+                    <img [src]="doc.isAvailable ? 'assets/icons/check-green.svg' : 'assets/icons/check-gray.svg'"
+                        alt="status icon" width="18" height="18" class="me-2" />
+                    <span [ngClass]="doc.isAvailable ? 'label-value' : 'text-blur'">
+                        {{ doc.name }}
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="mt-2">
+            <div class="label-title">Catatan:</div>
+            <small class="label-value">
+                <span *ngFor="let doc of suratKendaraan; let i = index">
+                    {{ doc.name }} : {{ doc.note }}<span *ngIf="i < suratKendaraan.length - 1">, </span>
+                </span>
+            </small>
+        </div>
+        <div class="fw-bold fs-16 text-bcaf-blue mt-4">Kondisi Kendaraan</div>
+        <hr class="mb-3 mt-1">
+        <!-- Legend -->
+        <div class="label-value">Mandatory</div>
+        <div class="status-container mt-2">
+            <div><span class="status-box bg-success"></span> Baik</div>
+            <div><span class="status-box bg-danger"></span> Hilang/Rusak</div>
+            <div><span class="status-box bg-info"></span> Modifikasi</div>
+            <div><span class="status-box bg-secondary"></span> Tdk ada sesuai standart</div>
+        </div>
+        <!-- Mandatory -->
+        <div class="row mb-3 row-gap-2 mt-4 kondisi-list">
+            <div class="col-6 mb-2" *ngFor="let item of kondisiKendaraanMandatory">
+                <div class="d-flex justify-content-between align-items-center pb-1">
+                    <span class="label-value">{{ item.name }}</span>
+                    <span class="status-box" [ngClass]="{
+                        'bg-success': item.status === 'baik',
+                        'bg-danger': item.status === 'rusak',
+                        'bg-info': item.status === 'modifikasi',
+                        'bg-secondary': item.status === 'tidak-standar'
+                    }"></span>
+                </div>
+            </div>
+        </div>
+        <div class="mt-2">
+            <div class="label-title">Catatan mandatory:</div>
+            <small class="label-value">
+                <span *ngFor="let item of kondisiKendaraanMandatory; let i = index">
+                    {{ item.name }} : {{ item.note }}<span *ngIf="i < kondisiKendaraanMandatory.length - 1">, </span>
+                </span>
+            </small>
+        </div>
+        <!-- Optional -->
+        <div class="label-value mt-2">Optional</div>
+        <div class="row mb-3 row-gap-2 mt-4 kondisi-list">
+            <div class="col-6 mb-2" *ngFor="let item of kondisiKendaraanOptional">
+                <div class="d-flex justify-content-between align-items-center pb-1">
+                    <span class="label-value">{{ item.name }}</span>
+                    <span class="status-box" [ngClass]="{
+                        'bg-success': item.status === 'baik',
+                        'bg-danger': item.status === 'rusak',
+                        'bg-info': item.status === 'modifikasi',
+                        'bg-secondary': item.status === 'tidak-standar'
+                    }"></span>
+                </div>
+            </div>
+        </div>
+        <div class="mt-2">
+            <div class="label-title">Catatan Optional:</div>
+            <small class="label-value">
+                <span *ngFor="let item of kondisiKendaraanOptional; let i = index">
+                    {{ item.name }} : {{ item.note }}<span *ngIf="i < kondisiKendaraanOptional.length - 1">, </span>
+                </span>
+            </small>
+        </div>
+        <div class="fw-bold fs-16 text-bcaf-blue mt-4">Foto Mobil</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb-3 row-gap-2">
+            <!-- Kiri Depan -->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.kiriDepan && !doc.kiriDepan.isDeleted"
+                    [imgSrc]="doc.kiriDepan.file" sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.kiriDepan.isDeleted" sizeClass="full" id="kiriDepan">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.kiriDepan"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">Kiri Depan</div>
+            </div>
+            <!-- Speedometer -->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.speedometer && !doc.speedometer.isDeleted"
+                    [imgSrc]="doc.speedometer.file" sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.speedometer.isDeleted" sizeClass="full" id="speedometer">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.speedometer"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">Speedometer</div>
+            </div>
+            <!-- Kanan Depan -->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.kananDepan && !doc.kananDepan.isDeleted"
+                    [imgSrc]="doc.kananDepan.file" sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.kananDepan.isDeleted" sizeClass="full" id="kananDepan">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.kananDepan"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">Kanan Depan</div>
+            </div>
+            <!-- No Rangka -->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.noRangka && !doc.noRangka.isDeleted"
+                    [imgSrc]="doc.noRangka.file" sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.noRangka.isDeleted" sizeClass="full" id="noRangka">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.noRangka"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">No Rangka</div>
+            </div>
+            <!-- Kiri Belakang-->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.kiriBelakang && !doc.kiriBelakang.isDeleted"
+                    [imgSrc]="doc.kiriBelakang.file" sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.kiriBelakang.isDeleted" sizeClass="full" id="kiriBelakang">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.kiriBelakang"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">Kiri Belakang</div>
+            </div>
+            <!-- No Mesin -->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.noMesin && !doc.noMesin.isDeleted" [imgSrc]="doc.noMesin.file"
+                    sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.noMesin.isDeleted" sizeClass="full" id="noMesin">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.noMesin"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">No Meisn</div>
+            </div>
+            <!-- Kanan Belakang -->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.kananBelakang && !doc.kananBelakang.isDeleted"
+                    [imgSrc]="doc.kananBelakang.file" sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.kananBelakang.isDeleted" sizeClass="full" id="kananBelakang">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.kananBelakang"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">Kanan Belakang</div>
+            </div>
+            <!-- STNK -->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.stnk && !doc.stnk.isDeleted" [imgSrc]="doc.stnk.file"
+                    sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.stnk.isDeleted" sizeClass="full" id="stnk">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.stnk"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">STNK</div>
+            </div>
+            <!-- Dashboard -->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.dashboard && !doc.dashboard.isDeleted"
+                    [imgSrc]="doc.dashboard.file" sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.dashboard.isDeleted" sizeClass="full" id="dashboard">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.dashboard"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">Dashboard</div>
+            </div>
+            <!-- Diagram -->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.diagram && !doc.diagram.isDeleted" [imgSrc]="doc.diagram.file"
+                    sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.diagram.isDeleted" sizeClass="full" id="diagram">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.diagram"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">Diagram</div>
+            </div>
+            <!-- Interior -->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.interior && !doc.interior.isDeleted"
+                    [imgSrc]="doc.interior.file" sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.interior.isDeleted" sizeClass="full" id="interior">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.interior"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">Interior</div>
+            </div>
+            <div></div>
+            <app-display-data className="col-6" label="Approval" [value]="fotoMobil.approvalBM"></app-display-data>
+            <app-display-data className="col-6" label="Komentar" [value]="fotoMobil.komentar"></app-display-data>
+        </div>
+    </div>
+</div>

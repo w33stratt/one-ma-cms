@@ -1,0 +1,39 @@
+.modal-content {
+    border-radius: 12px;
+}
+
+.modal-header .modal-title {
+    font-size: 20px;
+}
+
+.table th,
+.table td {
+    vertical-align: middle;
+    font-size: 14px;
+    text-align: center;
+}
+
+.table thead {
+    background-color: #D4DFEF !important;
+    color: #fff !important;
+}
+
+.table-borderless td,
+.table-borderless th {
+    border: none !important;
+}
+
+.btn-close {
+    position: absolute;
+    top: -2px;
+    right: 8px;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+
+    img {
+        width: 22px;
+        height: 22px;
+        display: block;
+    }
+}

@@ -1,0 +1,19 @@
+.prescreening-view-konsumen {
+  row-gap: 0.4rem;
+  column-gap: 0.8rem;
+
+  ::ng-deep.card-status {
+    min-width: 240px;
+  }
+  
+  ::ng-deep.card-status .status-text {
+    font-size: 12px;
+    padding: 10px;
+    font-weight: 600;
+    text-wrap: nowrap;
+  }
+
+  ::ng-deep.card-status .status-text>div:first-child {
+    text-transform: uppercase;
+  }
+}

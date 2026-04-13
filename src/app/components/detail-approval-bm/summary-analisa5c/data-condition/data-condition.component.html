@@ -1,0 +1,17 @@
+<div class="collateral-summary p-3 mb-3">
+    <ul class="list-unstyled mb-0">
+        <li *ngFor="let item of items">
+            •
+            <ng-container *ngIf="item.text; else textPart">
+                {{ item.text }}
+            </ng-container>
+            <ng-template #textPart>
+                {{ item.textBefore }}
+                <span *ngIf="item.highlightPart" class="highlight">
+                    {{ item.highlightPart }}
+                </span>
+                {{ item.textAfter }}
+            </ng-template>
+        </li>
+    </ul>
+</div>

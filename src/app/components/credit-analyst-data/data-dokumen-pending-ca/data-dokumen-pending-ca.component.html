@@ -1,0 +1,67 @@
+<div class="border-0">
+    <app-card-placeholder [isTransparent]="true" *ngIf="dataLoading"></app-card-placeholder>
+    <div class="card box-shadow p-0 mb-2" *ngIf="!dataLoading">
+        <div class="card-body p-3">
+            <div class="text-bcaf-blue font-weight-bold fs-18">Dokumen Pending CA</div>
+            <hr class="mb-3 mt-1">
+            <div class="col-12 col-md-4 col-lg-4">
+                <app-document-preview [imgSrc]="null" sizeClass="half" [previewOnly]="true">
+                </app-document-preview>
+                <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+            </div>
+            <div class="text-draft fw-600 fs-12">Mutasi Rekening 3 Bulan Terakhir</div>
+        </div>
+    </div>
+
+    <div class="card box-shadow p-0 mb-2" *ngIf="!dataLoading">
+        <div class="card-body p-3">
+            <div class="text-bcaf-blue font-weight-bold fs-18">History Pending CA</div>
+            <hr class="mb-3 mt-1">
+            <div class="keterangan-checker">
+                <section class="mb-4">
+                    <div class="d-flex flex-fill fs-12">
+                        <div class="col m-0 p-0 d-flex flex-column">
+                            <div
+                                class="px-3 pb-2 pt-2 font-weight-bold deviasi-item-header-card d-flex justify-content-between">
+                                <h6 class="keterangan-name fs-14 font-weight-bold">Keterangan Pending CA</h6>
+                            </div>
+                            <div class="px-3 pb-1 pt-2 bg-white border-right h-100"
+                                *ngIf="data.keteranganPendingCA.length > 0">
+                                <ul class="pl-2 break-word">
+                                    <li *ngFor="let list of data.keteranganPendingCA">
+                                        <span>{{ list.keterangan }}</span>
+                                    </li>
+                                </ul>
+
+
+                            </div>
+                            <div class="fs-12 justify-content-center p-2 text-center bg-light"
+                                *ngIf="data.keteranganPendingCA.length === 0">
+                                Tidak ada Keterangan Pending CA
+                            </div>
+                        </div>
+                        <div class="col m-0 p-0 d-flex flex-column">
+                            <div
+                                class="px-3 pb-2 pt-2 font-weight-bold deviasi-item-header-card d-flex justify-content-between">
+                                <h6 class="keterangan-name fs-14 font-weight-bold">Remarks CMO</h6>
+                            </div>
+                            <div class="px-3 pb-2 pt-2 bg-white  border-right h-100"
+                                *ngIf="data.keteranganCMO.length > 0">
+                                <ul class="pl-2 break-word">
+                                    <li *ngFor="let list of data.keteranganCMO">
+                                        <span>{{ list.keterangan }}</span>
+                                    </li>
+
+                                </ul>
+                            </div>
+                            <div class="fs-12 justify-content-center p-2 text-center bg-light"
+                                *ngIf="data.keteranganCMO.length === 0">
+                                Tidak ada Remarks CMO
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+.matching-card {
+    box-shadow: 2px 2px 4px 0px #00000029;
+    border-radius: 10px;
+}
+
+.matching-detail {
+    max-height: 0px;
+    transition: max-height 500ms;
+}
+
+.matching-content {
+    max-height: 70vh;
+    overflow-y: auto;
+    font-family: Open Sans Regular, sans-serif;
+
+    .show {
+        .matching-detail {
+            max-height: 600px;
+            padding-bottom: 10px;
+        }
+    }
+}
+
+.matching-data-header hr {
+    display: none;
+    color: #E5E5E5;
+}
+
+.show .matching-data-header hr {
+    display: block;
+}
+
+
+.match-detail-btn-konsumen {
+    transition-duration: 500ms;
+
+    &.show {
+        transform: rotate(90deg);
+    }
+}
+
+.text-existing {
+    color: #3db9cc;
+}
+
+.text-pengajuan {
+    color: #005BAA;
+}
+
+.text-reject {
+    color: #E04C4C;
+}

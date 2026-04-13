@@ -1,0 +1,19 @@
+<section id="slik" class="border-0">
+    <div class="card-status mb-2">
+        <div class="status-text">
+            <div>SLIK</div>
+            <div class="lh-1">
+                <span *ngIf="data?.slik?.statusBackgroundMatching === 'DONE'" class="fs-10">
+                    <span *ngIf="data?.slik?.passed" class="font-weight-bold text-success">Berhasil Request SLIK</span>
+                    <span *ngIf="!data?.slik?.passed" class="font-weight-bold text-warning">Gagal! Tidak Berhasil
+                        Request SLIK</span>
+                    <span *ngIf="data?.slik?.passed" class="ml-1 fs-10 font-weight-bold text-primary">
+                        <a (click)="goToMSlikDetail()">Lihat Detail</a>
+                    </span>
+                </span>
+            </div>
+        </div>
+        <app-prescreening-status class="d-flex" [status]="data?.slik?.statusBackgroundMatching"
+            [passed]="data?.slik?.passed"></app-prescreening-status>
+    </div>
+</section>

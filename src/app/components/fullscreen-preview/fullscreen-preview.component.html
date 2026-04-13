@@ -1,0 +1,22 @@
+<div class="fullscreen">
+    <button *ngIf="fileType === 'image' && rotateButton" class="btn-icon doc-rotate-button" (click)="setOrientation()">
+        <img src="assets/icons/rotate-right.png" alt="">
+    </button>
+    <button *ngIf="fileType === 'pdf' && rotateButton" class="btn-icon doc-rotate-button" (click)="setOrientationPDF()">
+        <img src="assets/icons/rotate-right.png" alt="">
+    </button>
+    <button class="btn-icon btn-close" (click)="onClose()">
+        <img src="assets/icons/status-failed.svg" alt="" srcset="">
+    </button>
+    <div class="preview-container {{fileType === 'image' ? 'image' : ''}}">
+        <ng-container *ngIf="fileType === 'image' && fileSrc">
+            <img class="mw-100" #docImage *ngIf="fileSrc" [src]="fileSrc" alt="Document">
+        </ng-container>
+        <ng-container *ngIf="fileType === 'pdf'">
+            <pdf-viewer class="pdf-viewer" [src]="fileSrc" [original-size]="true" [fit-to-page]="true" [rotation]="degPDF"></pdf-viewer>
+        </ng-container>
+        <div class="file-not-found" *ngIf="!fileSrc">
+            File Not Found
+        </div>
+    </div>
+</div>

@@ -1,0 +1,9 @@
+<div class="container overflow-auto p-0">
+    <app-card-placeholder *ngIf="isLoading"></app-card-placeholder>
+    <section class="border-0" id="app-inquiry-matching-result" *ngIf="!isLoading">
+        <div class="mb-3">
+            <app-konsumen-info></app-konsumen-info>
+        </div>
+    </section>
+    <app-summary-matching-result></app-summary-matching-result>
+</div>

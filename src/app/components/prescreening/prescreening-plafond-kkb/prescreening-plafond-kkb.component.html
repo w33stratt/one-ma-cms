@@ -1,0 +1,21 @@
+<section id="zona-kodepos" class="border-0">
+  <div class="card-status mb-2">
+    <div class="status-text">
+      <div>Plafond KKB</div>
+      <div class="lh-1">
+
+        <span *ngIf="data?.plafondStatus === null && data?.status === 'UNAVAILABLE'"
+          class="fs-10 font-weight-bold mr-1">Gagal</span>
+        <span *ngIf="data?.plafondStatus === true" class="fs-10 font-weight-bold mr-1">Berlaku</span>
+        <span *ngIf="data?.plafondStatus === false" class="fs-10 font-weight-bold mr-1">No Plafond</span>
+        <ng-container *ngIf="!fetchingDetail">
+          <span *ngIf="data?.status === 'DONE' && data?.plafondStatus === true"
+            class="fs-10 font-weight-bold text-bcaf-blue">
+            <a (click)="openDetail()">Lihat Detail</a>
+          </span>
+        </ng-container>
+        <span *ngIf="fetchingDetail" class="text-muted fs-10">Fetching Detail...</span>
+      </div>
+    </div>
+  </div>
+</section>

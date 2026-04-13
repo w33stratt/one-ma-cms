@@ -1,0 +1,104 @@
+$bcaf-blue: #1469c7;
+$base-text-color: #717171;
+
+.table-section {
+    margin-bottom: 2rem;
+
+    .table-title {
+        font-weight: 600;
+        color: #007bff;
+        margin-bottom: 1rem;
+        border-left: 4px solid #007bff;
+        padding-left: 0.5rem;
+    }
+}
+
+.modal-header {
+    border-bottom: none;
+    margin-bottom: 8px;
+    position: relative;
+    justify-content: center;
+    text-align: center;
+
+    .modal-title {
+        font-weight: bold;
+        font-size: 18px;
+        color: $base-text-color;
+        width: 100%;
+    }
+
+    .btn-close {
+        position: absolute;
+        top: -2px;
+        right: 8px;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+
+        img {
+            width: 22px;
+            height: 22px;
+            display: block;
+        }
+    }
+}
+
+.modal-body {
+    .section-title {
+        font-size: 14px;
+        margin-bottom: 8px;
+        color: $bcaf-blue;
+        font-weight: 600;
+    }
+
+    .section-title span {
+        color: $bcaf-blue;
+        font-weight: bold;
+    }
+}
+
+.tph-wrapper {
+    text-align: left;
+    font-family: "Roboto", "Helvetica", sans-serif;
+
+    .tph-box {
+        background-color: #e0fafa;
+        border-radius: 8px;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        color: #22a1bc;
+        font-size: 16px;
+        font-weight: 700;
+        box-shadow: 0 0 2px rgba(0, 0, 0, 0.05);
+
+        .tph-label {
+            font-weight: 700;
+            margin-right: 6px;
+            color: #22a1bc;
+        }
+
+        .tph-value {
+            font-weight: 600;
+            color: #22a1bc;
+        }
+    }
+
+    .timestamp {
+        margin-top: 6px;
+        text-align: right;
+        font-size: 14px;
+        font-weight: 500;
+        color: #0073d2;
+
+        .timestamp-label {
+            color: $bcaf-blue;
+            margin-right: 4px;
+        }
+
+        .timestamp-value {
+            color: $bcaf-blue;
+            font-weight: 600;
+        }
+    }
+}

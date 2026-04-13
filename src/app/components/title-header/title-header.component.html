@@ -1,0 +1,11 @@
+<div class="title-header">
+  <a [routerLink]="[menu.link]" routerLinkActive="router-link-active">
+    @if (menu.link !== '/main') {
+      <fa-icon [icon]="faArrowLeft" class="fs-14"></fa-icon>
+    }    
+    @if (menu.link === '/main') {
+      <img src="./assets/icons/back-home-icon.svg" alt="icon-back" />
+    }
+  </a>
+  <span class="pl-2">{{menu.title}}</span>
+</div>

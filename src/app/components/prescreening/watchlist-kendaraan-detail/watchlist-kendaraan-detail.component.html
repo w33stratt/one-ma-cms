@@ -1,0 +1,38 @@
+<div class="modal-content rounded shadow-sm border-0">
+    <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title w-100 text-center fw-bold text-secondary fs-20">
+            Detail Watchlist Kendaraan
+        </h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="close()">
+            <img src="assets/icons/close-btn.svg" alt="close" />
+        </button>
+    </div>
+
+    <div class="modal-body">
+        <!-- Nama Kendaraan -->
+        <h6 class="mb-3">
+            <a class="text-primary fw-bold text-decoration-none">
+                {{ kendaraan?.nama }}
+            </a>
+        </h6>
+        <!-- Table -->
+        <div class="table-responsive">
+            <table class="table table-sm table-borderless mb-0">
+                <thead class="table-primary text-secondary small text-center">
+                    <tr>
+                        <th class="fw-semibold">Kategori</th>
+                        <th class="fw-semibold">No. Mesin</th>
+                        <th class="fw-semibold">No. Rangka</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="fw-semibold">{{ kendaraan?.kategori }}</td>
+                        <td>{{ kendaraan?.noMesin }}</td>
+                        <td>{{ kendaraan?.noRangka }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>    
+</div>

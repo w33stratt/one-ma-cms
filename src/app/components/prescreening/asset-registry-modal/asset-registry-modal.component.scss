@@ -1,0 +1,22 @@
+.modal-content {
+    border-radius: 12px;
+}
+
+.modal-header .modal-title {
+    font-size: 20px;
+}
+
+.btn-close {
+    position: absolute;
+    top: -2px;
+    right: 8px;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+
+    img {
+        width: 22px;
+        height: 22px;
+        display: block;
+    }
+}

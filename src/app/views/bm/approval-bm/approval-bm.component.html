@@ -1,0 +1,81 @@
+<div class="mobile-container with-title-search-header">
+    <!-- Header fixed -->
+    <div class="fixed-top-container">
+        <title-header [menu]="{ title: 'Approval', link: '/main' }"></title-header>
+        <!-- Search bar -->
+        <div class="col-12 uc-bg-color p-3">
+            <div class="d-flex gap-1">
+                <div class="input-with-icon w-100 mt-2 mr-2">
+                    <input type="text" name="search" id="search" class="form-control start fs-12"
+                        placeholder="Cari APP ID atau Nama Konsumen" [value]="searchTerm" (input)="onSearch($event)" />
+                    <fa-icon class="start icon pt-2" [icon]="fa.faSearch"></fa-icon>
+                </div>
+            </div>
+            <div class="fw-700 fs-16 py-2">List Ditampilkan</div>
+        </div>
+    </div>
+    <!-- Container -->
+    <div class="container-fluid list-uc-with-search">
+        <!-- Card Filter Cabang -->
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card card-app-white justify-content-center pointer">
+                <div class="card-body fs-14 p-2">
+                    <div class="fw-bold mb-2">Pilih Cabang</div>
+                    <ng-select class="w-100" [items]="branchOptions" bindLabel="branchName" bindValue="branchCode"
+                        [(ngModel)]="selectedCabang" (change)="onCabangChange($event)" (open)="onCabangDropdownOpen()"
+                        placeholder="Pilih Cabang" [clearable]="false" [searchable]="false">
+                    </ng-select>
+                </div>
+            </div>
+        </div>
+        <div class="row g-3 mt-4">
+            <!-- Kondisi Loading -->
+            @if (loading()) {
+            <div class="col-12 text-center py-4">
+                <span class="text-muted">Loading data...</span>
+            </div>
+            }
+            <!-- Kondisi Kosong -->
+            @else if (approvals().length === 0) {
+            <div class="col-12 text-center py-4">
+                <span class="text-muted">Tidak ada data</span>
+            </div>
+            }
+            <!-- Kondisi Data Ada -->
+            @else {
+            @for (approval of approvals(); track approval.id) {
+            <div class="col-12 col-md-6 col-lg-4" (click)="openAppDetail(approval.id)">
+                <div class="card card-app-white overflow-hidden justify-content-center pointer">
+                    <div class="px-1 d-flex flex-column fs-12">
+                        <div class="d-flex justify-content-between card-row-top">
+                            <div class="d-flex flex-wrap gap-2">
+                                <div>
+                                    <div class="fw-400 fs-10">APP ID</div>
+                                    <span class="fw-400 fs-12">{{ approval.appId }}</span>
+                                </div>
+                                <div>
+                                    <div class="fw-400 fs-10">Cabang</div>
+                                    <span class="fw-400 fs-12">{{ approval.branchName }}</span>
+                                </div>
+                            </div>
+                            <span class="text-right text-status fw-600 fs-12"
+                                [ngClass]="getStatusClass(approval.status)">
+                                {{ approval.status }}
+                            </span>
+                        </div>
+                        <div class="d-flex justify-content-between card-row-bottom mt-4">
+                            <span class="gap-1 fs-12 fw-700 name">
+                                {{ approval.namaKonsumen }}
+                            </span>
+                            <span class="ml-2 fs-12 fw-500 date">
+                                {{ approval.createdDate | date: 'dd MMMM yyyy' }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+            }
+        </div>
+    </div>
+</div>

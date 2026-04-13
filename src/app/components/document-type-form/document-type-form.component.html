@@ -1,0 +1,25 @@
+<div class="modal-body d-flex flex-column gap-2">
+    <div class="img-preview-container" *ngIf="fileType === 'image'">
+        <img [src]="fileSrc" alt="" srcset="">
+    </div>
+    <div class="w-100 pdf-viewer-container" *ngIf="fileType === 'pdf'">
+        <pdf-viewer [src]="fileSrc" [render-text]="false" [original-size]="false"></pdf-viewer>
+    </div>
+    <ng-container *ngIf="fileType === 'other'">
+        <div>File not supported</div>
+    </ng-container>
+    <form [formGroup]="docTypeForm" class="d-flex flex-column gap-2">
+        <select id="doctype_select" class="form-control" formControlName="docType" *ngIf="docTypes.length">
+            <option value="" selected>Pilih Tipe Dokumen</option>
+            <option *ngFor="let docType of docTypes" [value]="docType.value">{{docType.label}}</option>
+        </select>
+        <input *ngIf="formValue.docType === 'other'" formControlName="otherName" type="text" class="form-control"
+            name="lainnya" id="lainnya">
+        <alert *ngIf="docTypeForm.invalid && docTypeForm.touched" type="danger">Lengkapi Data</alert>
+        <div class="d-flex justify-content-between gap-1">
+            <button class="btn-bcaf btn-bcaf-outline w-50" (click)="setAction('cancel')">Batal</button>
+            <button class="btn-bcaf btn-bcaf-primary w-50" (click)="setAction('save')"
+                [class.disabled]="disable || saving">Simpan</button>
+        </div>
+    </form>
+</div>

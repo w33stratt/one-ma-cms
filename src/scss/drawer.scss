@@ -1,0 +1,67 @@
+.drawer-matching {
+  border-radius: 20px 20px 0px 0px;
+  background: #FFF;
+  box-shadow: 0px -4px 4px 0px rgba(0, 0, 0, 0.25);
+  max-height: 0px;
+  transition: max-height 200ms ease-out;
+  bottom: 0px;
+  z-index: 1051;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+
+  &.show {
+    max-height: 90vh;
+    height: 90vh;
+  }
+
+  &.show.loading {
+    max-height: 90vh;
+    height: 90vh;
+  }
+}
+
+.drawer-toggle {
+  width: 70px;
+  height: 10px;
+  border-radius: 8px;
+  background: #E5E5E5;
+  margin: 5px auto;
+}
+
+.drawer-content {
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  z-index: 10;
+}
+
+.backdrop {
+  width: 100vw;
+  height: 100vh;
+  background: black;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  opacity: 0.6;
+  visibility: visible;
+  transition: ease-out 0.2s;
+}
+
+.title-header {
+  background: #005BAA;
+  height: 45px;
+  padding: 0px 15px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 45px;
+  position: relative;
+  width: 100%;
+
+  span,
+  div,
+  a,
+  a:hover {
+    color: #ffffff;
+  }
+}

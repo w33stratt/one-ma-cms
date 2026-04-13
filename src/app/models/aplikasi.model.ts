@@ -1,0 +1,65 @@
+export type DocType =
+  | 'BPKB'
+  | 'STNK'
+  | 'STNK_PAJAK'
+  | 'STNK_DATA_KENDARAAN'
+  | 'FAKTUR'
+  | 'FORM_A'
+  | 'MOBIL_TAMPAK_DEPAN'
+  | 'COVER'
+  | 'FAP'
+  | 'KK'
+  | 'KK_PENJAMIN'
+  | 'KTP'
+  | 'KTP_PENJAMIN'
+  | 'KTP_PASANGAN'
+  | 'NPWP'
+  | 'OTHER'
+  | 'SLIP'
+  | 'BUKTI_KEPEMILIKAN_TEMPAT_TINGGAL'
+  | 'KEPEMILIKAN_REKENING_BANK'
+  | 'REKENING_BANK'
+  | 'MUTASI_REKENING'
+  | 'KEPEMILIKAN_REKENING_AUTODEBET'
+  | 'FAP_TAMPAK_DEPAN'
+  | 'FAP_TAMPAK_BELAKANG'
+  | 'PERSETUJUAN_TAMPAK_DEPAN'
+  | 'PERSETUJUAN_TAMPAK_BELAKANG'
+  | 'kodePosOther'
+  | 'CUSTOM_ID'
+  | 'PEKERJAAN'
+  | 'SIUP'
+  | 'SELFIE'
+  | 'SELFIE_PASANGAN'
+  | 'KTP_PENJAMIN_PASANGAN'
+  | 'PASPOR_PENJAMIN_PASANGAN'
+  | 'KITAS_PENJAMIN_PASANGAN'
+  | 'CREDIT_PROTECTION'
+  | 'BBG'
+  | 'KTP_SHOWROOM'
+  | 'PASPOR_PASANGAN'
+  | 'TLP'
+  | 'CPR'
+  | 'PA'
+  | 'SEGMENTASI_KKB'
+  | 'AKTA_PISAH_HARTA'
+  | 'LAMPIRAN_LOAN'
+  | 'KEPEMILIKAN_REKENING_BANK_CHILD'
+
+export interface BranchDetailResponse {
+  errorCode: string;
+  errorMessage: string;
+  data: {
+    id: string;
+    regionId: string;
+    areaId: string;
+    branchCode: string;
+    branchName: string;
+    productId: number;
+    createdDate: string;
+    createdBy: string;
+    updatedDate: string;
+    updatedBy: string;
+  };
+  fieldValidation: any;
+}

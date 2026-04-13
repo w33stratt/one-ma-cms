@@ -1,0 +1,16 @@
+<aside class="sidebar" #sideBarContainer>
+    <div class="card">
+        <button class="card-header btn-img" (click)="toggleSideMenu()">
+            Menu
+        </button>
+        <div class="card-body">
+            <a routerLinkActive="router-link-active">
+                <fa-icon [icon]="fa.faCaretRight"></fa-icon>
+                <span>Review CA</span>
+            </a>
+            <a routerLinkActive="router-link-active">
+                <span>Pending</span>
+            </a>
+        </div>
+    </div>
+</aside>

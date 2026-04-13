@@ -1,0 +1,35 @@
+<div class="fixed-top-container">
+    <title-header [menu]="{title: 'Detail Review', link: '..'  }"></title-header>
+</div>
+
+<div class="mobile-container with-title-header">
+    <div class="container-fluid pt-3">
+        <app-step [steps]="steps" [activeStep]="activeStep" [loading]="loadingStep"
+            (activatedStep)="handleActivatedStep($event)"></app-step>
+
+        <app-data-meta></app-data-meta>
+
+        <div *ngIf="activeStepId === Step.Summary">
+            <app-data-summary></app-data-summary>
+        </div>
+        <div *ngIf="activeStepId === Step.DokumenPendingCA">
+            <app-data-dokumen-pending-ca></app-data-dokumen-pending-ca>
+        </div>
+        <div *ngIf="activeStepId === Step.HistoryApproval">
+            <app-data-history-approval></app-data-history-approval>
+        </div>
+        <div *ngIf="activeStepId === Step.PreScreeningKonsumen">
+            <app-data-prescreening-konsumen></app-data-prescreening-konsumen>
+        </div>
+        <div *ngIf="activeStepId === Step.MatchingKendaraan">
+            <app-data-matching-kendaraan></app-data-matching-kendaraan>
+        </div>
+        <div *ngIf="activeStepId === Step.DetailPengajuan">
+            <app-data-detail-pengajuan></app-data-detail-pengajuan>
+        </div>
+    </div>
+</div>
+
+<div class="fix-bottom-container">
+    <app-button-action-footer [buttonConfigs]="bottomButtonConfigs" (buttonClick)="onBottomButtonClick($event)"></app-button-action-footer>
+</div>

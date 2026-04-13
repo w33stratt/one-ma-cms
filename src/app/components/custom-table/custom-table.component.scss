@@ -1,0 +1,236 @@
+$bcaf-blue: #1469c7;
+$base-text-color: #717171;
+$table-header-gray: #f1f1f1;
+
+.table-responsive-bcaf {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    .table-bcaf {
+        min-width: 600px;
+        table-layout: fixed;
+        box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        border-radius: 8px;
+
+        th,
+        td {
+            vertical-align: middle;
+            white-space: normal;
+
+        }
+
+        th {
+            background-color: $bcaf-blue;
+            border: none;
+
+            div {
+                color: #ffffff;
+                font-size: 14px;
+                line-height: 20px;
+                font-weight: 700;
+            }
+        }
+
+        tr:nth-child(even) {
+            td {
+                background: #EEFBFC;
+            }
+
+            td:first-child {
+                border-top-left-radius: 8px;
+                border-bottom-left-radius: 8px;
+            }
+
+            td:last-child {
+                border-top-right-radius: 8px;
+                border-bottom-right-radius: 8px;
+            }
+        }
+
+        tr:nth-child(odd) {
+            td {
+                background: #ffffff;
+            }
+
+            td:first-child {
+                border-top-left-radius: 8px;
+                border-bottom-left-radius: 8px;
+            }
+
+            td:last-child {
+                border-top-right-radius: 8px;
+                border-bottom-right-radius: 8px;
+            }
+        }
+
+        th:first-child {
+            border-radius: 8px 0 0 0;
+        }
+
+        th:last-child {
+            border-radius: 0 8px 0 0;
+        }
+
+        td {
+            border-top: 1px solid #fff;
+            border-bottom: 1px solid #fff;
+            color: $base-text-color;
+            font-size: 12px;
+            padding: 8px;
+        }
+
+        thead>tr {
+            height: 45px;
+        }
+
+        tbody>tr {
+            height: 50px;
+        }
+
+        .td-content-ellipsis {
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: break-word;
+            display: block;
+        }
+
+        .div-button.action {
+            color: $bcaf-blue;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .div-button.edit {
+            color: white;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            height: 30px;
+            width: 30px;
+            background-color: rgb(181, 181, 181);
+            border-radius: 100%;
+        }
+
+        .icon-sort {
+            cursor: pointer;
+            padding: 0 8px
+        }
+
+        .status-icon fa-icon {
+            font-size: 28px;
+            vertical-align: middle;
+        }
+
+        .status-icon .ok {
+            color: #16a34a;
+        }
+
+        .status-icon .not-ok {
+            color: #dc2626;
+        }
+
+    }
+}
+
+@media (max-width: 768px) {
+    .table-responsive-bcaf {
+        .table-bcaf {
+            min-width: unset;
+            font-size: 12px;
+
+            th div {
+                font-size: 12px;
+            }
+
+            td {
+                font-size: 11px;
+                padding: 6px 4px;
+            }
+
+            button.div-button,
+            button.div-butdetail {
+                padding: 4px 6px;
+                font-size: 11px;
+
+                img,
+                fa-icon {
+                    width: 14px;
+                    height: 14px;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .table-responsive-bcaf {
+        .table-bcaf {
+
+            th,
+            td {
+                font-size: 10px;
+                padding: 4px 2px;
+            }
+
+            .custom-radio {
+                width: 18px;
+                height: 18px;
+
+                .radiomark {
+                    width: 16px;
+                    height: 16px;
+                }
+            }
+        }
+    }
+}
+
+.custom-radio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+
+    input {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .radiomark {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background-color: #c4c4c4;
+        box-shadow: 0 0 4px rgba(0, 0, 0, 0.2),
+            0 0 0 2px #fff inset;
+        transition: all 0.2s ease;
+    }
+
+    input:checked~.radiomark {
+        background-color: #1469c7;
+        box-shadow: 0 0 6px rgba(0, 0, 0, 0.3),
+            0 0 0 2px #fff inset;
+    }
+}
+
+
+/* Header abu */
+.table-bcaf.gray th {
+    background-color: #E5E5E5 !important;
+}
+
+.table-bcaf.gray th div {
+    color: $base-text-color !important;
+}
+
+.table-bcaf.gray tr:nth-child(even) td {
+    background-color: #E5E5E5 !important;
+    color: $base-text-color !important;
+}

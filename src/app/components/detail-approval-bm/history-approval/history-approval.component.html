@@ -1,0 +1,27 @@
+<div class="custom-accordion">
+    @if (loading) {
+    <div class="text-center my-3">Loading history...</div>
+    } @else {
+    @if (historyGroups; as groups) {
+    @for (group of groups; track group.status; let i = $index) {
+    <div class="accordion-item">
+        <div class="accordion-header" (click)="toggleAccordion(i)">
+            <span class="fs-16 fw-bold">History Approval {{ group.status }}</span>
+            <fa-icon [icon]="openIndex === i ? faChevronDown : faChevronUp" class="chevron-icon"></fa-icon>
+        </div>
+
+        @if (openIndex === i) {
+        <div class="accordion-body">
+            @if (group.status === 'ENTRY') {
+            <app-history-approval-entry [details]="group.details"></app-history-approval-entry>
+            }
+            @if (group.status === 'AWC') {
+            <app-history-approval-awc [details]="group.details"></app-history-approval-awc>
+            }
+        </div>
+        }
+    </div>
+    }
+    }
+    }
+</div>

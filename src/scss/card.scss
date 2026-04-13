@@ -1,0 +1,241 @@
+/**
+* *Override card css
+*/
+.card {
+  background: #f8fbff;
+  box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.06);
+  border: none;
+}
+
+.card-body {
+  background: #ffffff;
+  border-radius: 8px;
+}
+
+.card.linear-grad-bg {
+  background: linear-gradient(266.86deg, #ffffff 2.75%, #f7fff8 48.03%, #eef9ff 98.28%);
+  border: 1px solid #e5e5e5;
+  box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.16);
+}
+
+.bg-grad-sky-blue-y {
+  background: linear-gradient(180deg, #e4f8f9 60.42%, rgba(228, 248, 249, 0) 100%);
+}
+
+.bg-grad-green-x {
+  background: linear-gradient(90deg, #ffffff 2.75%, #f7fff8 40.03%, #ceffc0 95.28%);
+  border: 1px solid #28a745;
+  box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.16);
+}
+
+.bg-grad-orange-x {
+  background: linear-gradient(90deg, #ffffff 2.75%, #f7fff8 40.03%, #ffe8c8 95.28%);
+  border: 1px solid #ffc107 !important;
+  box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.16);
+}
+
+.card-active {
+  box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 91, 170, 0.5);
+  min-width: 290px;
+
+  .card-body {
+    background: #eff6ff;
+    padding: 0.5rem;
+  }
+}
+
+.card-status {
+  background: #ffffff;
+  box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  overflow: hidden;
+
+  .status-text {
+    padding: 1em;
+    text-align: left;
+  }
+
+  .status-result {
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .status-loading {
+    width: 40px;
+    background-image: url(../assets/icons/status-loading.svg), linear-gradient(180deg, #b3b3b3 0%, #ebebeb 100%);
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .status-loading-refresh {
+    width: 35px;
+    background-image: url(../assets/icons/loading.gif);
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .status-success {
+    width: 40px;
+    background-image: url(../assets/icons/status-success.svg), linear-gradient(180deg, #2cb45b 0%, #71c98f 100%);
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .status-view-success {
+    width: 40px;
+    background-image: url(../assets/icons/status-view-doc.svg), linear-gradient(180deg, #2cb45b 0%, #71c98f 100%);
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .status-warning {
+    width: 40px;
+    background-image: url(../assets/icons/status-warning.svg), linear-gradient(180deg, #df6363 0%, #d38d8d 100%);
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .status-warning-orange {
+    width: 40px;
+    background-image: url(../assets/icons/status-warning.png), linear-gradient(180deg, #ff6a00 0%, rgb(255, 185, 63) 100%);
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .status-failed {
+    width: 40px;
+    background-image: url(../assets/icons/status-failed.svg), linear-gradient(180deg, #df6363 0%, #d38d8d 100%);
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .status-view-failed {
+    width: 40px;
+    background-image: url(../assets/icons/status-view-doc.svg), linear-gradient(180deg, #df6363 0%, #d38d8d 100%);
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .status-view {
+    width: 40px;
+    background-image: url(../assets/icons/status-view.svg), linear-gradient(180deg, #3db9cc 0%, #80cfe0 100%);
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .status-not-connected {
+    width: 40px;
+    background-image: url(../assets/icons/status-unplug.svg), linear-gradient(180deg, #717171 0%, #5097e5 100%);
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .status-uninitiated {
+    width: 40px;
+    background-image: url(../assets/icons/status-loading-sand.svg), linear-gradient(180deg, #717171 0%, #5097e5 100%);
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+}
+
+.card-container {
+  background: #ffffff;
+  box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.card-box-container {
+  width: 104px;
+  height: 104px;
+  background: #ffffff;
+  box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  margin-right: 18px;
+}
+
+.card-app {
+  border-radius: 8px;
+  box-shadow: 0px 0px 12px rgb(0 0 0 / 6%);
+  border: 1px solid rgba(0, 91, 170, 0.5);
+  min-width: 290px;
+  background: #eff6ff;
+  padding: 0.5rem;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.card-app-white {
+  border-radius: 8px;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.16);
+  width: 350px;
+  background: #ffffff;
+  padding: 0.5rem;
+}
+
+.card-with-shadow {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.card-pagination {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+}
+
+.reject-info {
+  border-radius: 16px;
+  overflow: hidden;
+
+  .card-title {
+    margin-bottom: 0px;
+    padding: 0.4em;
+    background: #c56b01;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+    font-size: 16px;
+  }
+
+  .card-body {
+    background: rgba(255, 170, 87, 0.2);
+  }
+}
+
+.bg-box {
+  border-radius: 8px;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.16);
+}
+
+.box-gray {
+  border: 1px solid #e5e5e5;
+  background: linear-gradient(180deg, #e9e9e9 34.11%, #fff 100%);
+}
+
+.box-danger {
+  border: 1px solid #e04c4c;
+  background: linear-gradient(180deg, #f5eaea 34.11%, #fff 100%);
+}
+
+.box-success {
+  border: 1px solid #19ae4c;
+  background: linear-gradient(180deg, #ecfaf1 34.11%, #fff 100%);
+}
+
+.card-app-white {
+  border-radius: 8px;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.16);
+  width: 350px;
+  background: #ffffff;
+  padding: 0.5rem;
+}

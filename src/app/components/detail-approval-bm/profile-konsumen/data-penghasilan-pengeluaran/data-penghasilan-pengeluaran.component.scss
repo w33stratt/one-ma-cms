@@ -1,0 +1,78 @@
+$bcaf-blue: #1469c7;
+$base-text-color: #717171;
+
+.table-container {
+    width: 100%;
+}
+
+.table-analisa {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.1);
+
+    th,
+    td {
+        padding: 12px 10px;
+        font-size: 12px;
+        vertical-align: middle;
+        text-align: left;
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    thead th {
+        background: $bcaf-blue;
+        color: #fff;
+        font-weight: 700;
+        text-align: center;
+
+        &:first-child {
+            border-radius: 8px 0 0 0;
+        }
+
+        &:last-child {
+            border-radius: 0 8px 0 0;
+        }
+    }
+
+    tbody tr td {
+        background: #fff;
+        color: $base-text-color;
+    }
+
+    .section-header td {
+        font-weight: bold;
+        text-align: left;
+        padding: 8px 10px;
+    }
+
+    .section-header.penghasilan td {
+        background: #f5f1ff;
+        color: #1469c7;
+    }
+
+    .section-header.pengeluaran td {
+        background: #ffe6e6;
+        color: #c70000;
+    }
+
+    .subtotal td {
+        background: #eefbfc;
+        font-weight: bold;
+    }
+
+    tfoot .highlight td {
+        background: #29b6d8;
+        color: #fff;
+        font-weight: bold;
+    }
+
+    tfoot tr:last-child td:first-child {
+        border-bottom-left-radius: 8px;
+    }
+
+    tfoot tr:last-child td:last-child {
+        border-bottom-right-radius: 8px;
+    }
+}

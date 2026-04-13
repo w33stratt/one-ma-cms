@@ -1,0 +1,46 @@
+$bcaf-blue: #1469c7;
+$base-text-color: #717171;
+
+.modal-header {
+    border-bottom: none;
+    margin-bottom: 8px;
+    position: relative;
+    justify-content: center;
+    text-align: center;
+
+    .modal-title {
+        font-weight: bold;
+        font-size: 18px;
+        color: $base-text-color;
+        width: 100%;
+    }
+
+    .btn-close {
+        position: absolute;
+        top: -2px;
+        right: 8px;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+
+        img {
+            width: 22px;
+            height: 22px;
+            display: block;
+        }
+    }
+}
+
+.modal-body {
+    .section-title {
+        font-size: 14px;
+        margin-bottom: 8px;
+        color: $bcaf-blue;
+        font-weight: 600;
+    }
+
+    .section-title span {
+        color: $bcaf-blue;
+        font-weight: bold;
+    }
+}

@@ -1,0 +1,103 @@
+<div class="overflow-auto">
+    <app-card-placeholder *ngIf="isLoading"></app-card-placeholder>
+    <section class="border-0" id="inquiry-collateral" *ngIf="!isLoading">
+        <div class="card box-shadow p-0 mb-2">
+            <div class="card-body">
+                <span class="fs-14 text-bcaf-blue"><strong>{{ isNewCar ? 'Dealer' : 'Showroom' }}</strong></span>
+                <hr class="mb-3 mt-1">
+                <div *ngIf="isNewCar">
+                    <div class="row flex-wrap">
+                        <app-display-data className="mb-2 col-6" label="Nama Dealer"
+                            [value]="data.dealerMain"></app-display-data>
+                        <app-display-data className="mb-2 col-6" label="Cabang Dealer"
+                            [value]="data.dealerBranch"></app-display-data>
+                        <app-display-data className="mb-2 col-12" label="Alamat Dealer"
+                            [value]="data.dealerAlamat"></app-display-data>
+                        <app-display-data className="mb-2 col-6" label="Kota Dealer"
+                            [value]="data.dealerKota"></app-display-data>
+                        <app-display-data className="mb-2 col-6" label="Authorized Dealer"
+                            [value]="data.dealerAtpm"></app-display-data>
+                    </div>
+                </div>
+
+                <ng-container *ngIf="!isNewCar">
+                    <app-display-data className="mb-2 col-6" label="Branch Dealer"
+                            [value]="data.dealerMain"></app-display-data>
+                </ng-container>
+
+                <ng-container *ngIf="!isNewCar">
+                    <span class="fs-14 text-bcaf-blue"><strong>Foto BPKB</strong></span>
+                    <hr class="mb-3 mt-1">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="div-row-2">
+                                <div class="my-1 column" *ngFor="let item of ['BPKB']">
+                                    <app-document-preview [imgSrc]="null" sizeClass="half"
+                                        [previewOnly]="true"></app-document-preview>
+                                </div>
+                                <div class="my-1 column">
+                                    <app-document-preview [imgSrc]="" sizeClass="half"
+                                        [previewOnly]="true"></app-document-preview>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3 row-gap-2">
+                        <app-display-data label="No BPKB" [value]="data.bpkbNomor"></app-display-data>
+                        <app-display-data label="No Polisi" [value]="data.nomorPolisi"></app-display-data>
+                        <app-display-data label="No Mesin" [value]="data.bpkbNomorMesin"></app-display-data>
+                        <app-display-data label="No Rangka" [value]="data.bpkbNomorRangka"></app-display-data>
+                    </div>
+                    <span class="fs-14 text-bcaf-blue"><strong>Foto STNK, Form A, & Faktur</strong></span>
+                    <hr class="mb-3 mt-1">
+                    <div class="row">
+                        <div class="my-1 col-6 col-md-4"
+                            *ngFor="let type of ['STNK_PAJAK', 'STNK_DATA_KENDARAAN', 'FAKTUR', 'FORM_A']">
+                            <app-document-preview [imgSrc]="null" sizeClass="half"
+                                [previewOnly]="true"></app-document-preview>
+                            <span class="text-draft fw-600 fs-12">FOTO</span>
+                        </div>
+                    </div>
+                </ng-container>
+
+                <div class="row mb-3 row-gap-2">
+                    <app-display-data label="Merk" [value]="data.brand"></app-display-data>
+                    <app-display-data label="Model" [value]="data.model"></app-display-data>
+                    <app-display-data label="Tipe" [value]="data.type"></app-display-data>
+                    <app-display-data label="Nama Komersial/tipe 2" [value]="data.type2"></app-display-data>
+                    <app-display-data label="Tahun Kendaraan" [value]="data.tahun"></app-display-data>
+                    <app-display-data label="Peruntukan Kendaraan" [value]="data.purpose"></app-display-data>
+                    <app-display-data label="Tujuan Penggunaan Kendaraan" [value]="data.tujuanPenggunaan"></app-display-data>
+                    <app-display-data label="Warna" [value]="data.bpkbWarna"></app-display-data>
+                    <app-display-data label="Warna" [value]="data.odoMeter"></app-display-data>
+                    <app-display-data label="CC" [value]="data.cc | number"></app-display-data>
+                    <app-display-data label="Fuel" [value]="data.fuel"></app-display-data>
+                    <app-display-data label="Jenis Mobil" [value]="data.jenisMobil"></app-display-data>
+                    <app-display-data label="BPKB Atas Nama" [value]="data.bpkbNamaKepemilikan"></app-display-data>
+                    <app-display-data label="NIK" [value]="data.nomorIdentitas"></app-display-data>
+                    <app-display-data label="Nama Selain Konsumen" [value]="data.atasNamaKonsumen ? 'Ya' : 'Tidak'"></app-display-data>
+                    <app-display-data *ngIf="data.atasNamaKonsumen" label="NIK" [value]="data.nomorIdentitasDebitur"></app-display-data>
+                    <app-display-data *ngIf="data.atasNamaKonsumen" label="Hubungan Dg. Konsumen" [value]="data.hubunganDenganDebitur"></app-display-data>
+                </div>
+
+                <span class="fs-14 text-bcaf-blue"><strong>Loan Data</strong></span>
+                <hr class="mb-3 mt-1">
+                <div>
+                    <div class="row flex-wrap">
+                        <app-display-data className="mb-2 col-12" label="Indikatif Market Price"
+                            [value]="data.dealerMain"></app-display-data>
+                        <app-display-data className="mb-2 col-6" label="Tenor"
+                            [value]="data.dealerBranch"></app-display-data>
+                        <app-display-data className="mb-2 col-6" label="Harga OTR"
+                            [value]="data.dealerAlamat"></app-display-data>
+                        <app-display-data className="mb-2 col-6" label="%DP"
+                            [value]="data.dealerKota"></app-display-data>
+                        <app-display-data className="mb-2 col-6" label="Nominal DP"
+                            [value]="data.dealerAtpm"></app-display-data>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

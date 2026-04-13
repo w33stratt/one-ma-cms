@@ -1,0 +1,23 @@
+<section id="assetRegistry" class="border-0">
+    <div class="card-status mb-2">
+        <div class="status-text">
+            <div>M Survey Kendaraan</div>
+            <div class="lh-1">
+                <span *ngIf="data?.surveyKendaraan?.status === 'DONE'" class="fs-10">
+                    <span *ngIf="data?.surveyKendaraan?.passed" class="font-weight-bold text-success">
+                        Sudah Survey | BM Approved
+                    </span>
+                    <span *ngIf="!data?.surveyKendaraan?.passed" class="font-weight-bold">
+                        <span class="text-success">Sudah Survey</span> |
+                        <span class="text-danger">BM belum Approved</span>
+                    </span>
+                    <span *ngIf="data?.surveyKendaraan?.passed" class="ml-1 fs-10 font-weight-bold text-primary">
+                        <a (click)="goToMSurveyDetail()">Lihat Detail</a>
+                    </span>
+                </span>
+            </div>
+        </div>
+        <app-prescreening-status class="d-flex" [status]="data?.surveyKendaraan?.status"
+            [passed]="data?.surveyKendaraan?.passed"></app-prescreening-status>
+    </div>
+</section>

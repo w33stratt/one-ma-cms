@@ -1,0 +1,142 @@
+<div class="table-responsive-bcaf">
+  <table class="table table-bcaf" [ngClass]="[headerColor, rowColor]">
+    <thead>
+      <tr>
+        @for (config of tableConfigs; track config.columnName) {
+        <th [ngStyle]="{'width': config.width ?? 'unset', 'max-width': config.width ?? 'unset'}">
+          <div>
+            {{ config.columnName }}
+            @if (config.checkbox) {
+            <label class="cb-container">
+              <input type="checkbox" [checked]="isAllSelected()" (change)="toggleSelectAll()" />
+              <span class="checkmark"></span>
+            </label>
+            }
+            @if (config.sortable) {
+            <button class="image-button" (click)="sortBy(config.fieldName)">
+              <img class="icon-sort" alt="" src="./assets/icons/icon-sort.svg" />
+            </button>
+            }
+          </div>
+        </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @if(!isLoading){
+      @for (data of tableData; track data.id) {
+      <tr>
+        @for (config of tableConfigs; track config.columnName) {
+        @if (data[config.fieldName] === null) {
+        <td [ngStyle]="{'width': config.width ?? 'unset', 'max-width': config.width ?? 'unset'}">
+          <div>-</div>
+        </td>
+        }
+        @else {
+        <td>
+          @if (config.tdType === TdTypes.text) {
+          <div class="td-content-ellipsis">
+            @if (config.fieldName === 'kewenangan') {
+            {{ getKewenanganText(data.kewenangan) }}
+            } @else {
+            {{ data[config.fieldName] }}
+            }
+          </div>
+          }
+
+          @else if (config.tdType === TdTypes.date) {
+          <div>{{ data[config.fieldName] | date:'dd MMM yyyy' }}</div>
+          }
+
+          @else if (config.tdType === TdTypes.dateTime) {
+          <div>{{ data[config.fieldName] | date:'dd MMM yyyy, HH:mm' }}</div>
+          }
+
+          @else if (config.tdType === TdTypes.checkbox) {
+          <label class="cb-container">
+            <input type="checkbox" [checked]="isSelected(data)" (change)="toggleSelect(data)" />
+            <span class="checkmark"></span>
+          </label>
+          }
+
+          @else if (config.tdType === TdTypes.radio) {
+          <label class="custom-radio">
+            <input type="radio" [name]="'table-radio-' + tableKey" [checked]="isRadioSelected(data)"
+              (change)="toggleSelectRadio(data)" />
+            <span class="radiomark"></span>
+          </label>
+
+          }
+
+          @else if (config.tdType === TdTypes.actionDetail) {
+          <button class="div-button action" (click)="actionClickHandle('Detail', data)">
+            {{ ActionTexts[config.tdType] }}
+          </button>
+          }
+
+          @else if (config.tdType === TdTypes.actionGet) {
+          <button class="div-button action" (click)="actionClickHandle('Detail', data)">
+            {{ ActionTexts[config.tdType] }}
+          </button>
+          }
+
+          @else if (config.tdType === TdTypes.actionEdit) {
+          <button class="div-button edit" (click)="actionClickHandle('edit', data)" title="Edit">
+            <fa-icon [icon]="fa.faEdit"></fa-icon>
+          </button>
+          }
+
+          @else if (config.tdType === TdTypes.actionEditDelete) {
+          <button class="div-butdetail" (click)="actionClickHandle('edit', data)">
+            <img class="me-2 tombol" src="/assets/icons/icoedit.png" alt="plus" />
+          </button>
+          <button class="div-butdetail" (click)="actionClickHandle('delete', data)">
+            <img class="me-2 tombol" src="/assets/icons/icodelete.png" alt="plus" />
+          </button>
+          }
+
+          @else if (config.tdType === TdTypes.booleanIcon) {
+          <div class="status-icon">
+            <fa-icon [icon]="isTruthy(data[config.fieldName]) ? fa.faCircleCheck : fa.faCircleXmark"
+              [ngClass]="isTruthy(data[config.fieldName]) ? 'ok' : 'not-ok'">
+            </fa-icon>
+          </div>
+          }
+
+          @else if (config.tdType === TdTypes.textOrIcon) {
+          <ng-container *ngIf="typeof data[config.fieldName] === 'boolean'; else showText">
+            <div class="status-icon">
+              <fa-icon [icon]="isTruthy(data[config.fieldName]) ? fa.faCircleCheck : fa.faCircleXmark"
+                [ngClass]="isTruthy(data[config.fieldName]) ? 'ok' : 'not-ok'">
+              </fa-icon>
+            </div>
+          </ng-container>
+          <ng-template #showText>
+            <div class="td-content-ellipsis">{{ data[config.fieldName] }}</div>
+          </ng-template>
+          }
+        </td>
+        }
+        }
+      </tr>
+      }
+      <!-- <tr>
+        @for (config of tableConfigs; track config.columnName) {
+        <td>
+          @if (config.tdType === TdTypes.radio) {
+          <label class="custom-radio">
+            <input type="radio" [name]="'table-radio-' + tableKey" [checked]="isRadioSelected('notMatch')"
+              (change)="toggleSelectRadio('notMatch')" />
+            <span class="radiomark"></span>
+          </label>
+          }
+          @else if (config.columnName === tableConfigs[1].columnName) {
+          <div class="fw-bold">Not Match</div>
+          }
+        </td>
+        }
+      </tr> -->
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,121 @@
+.account-header {
+    width: 100%;
+    border-radius: 0 0 20px 20px;
+    overflow: hidden;
+
+    .account-header-top {
+        background: linear-gradient(89.75deg, #1469c7 12.4%, #3c93d1 98.67%);
+        padding: 12px 20px 12px 100px;
+        position: relative;
+        height: 70px;
+
+        .account-header-user-img {
+            width: 80px;
+            height: 80px;
+            position: absolute;
+            left: 16px;
+            top: 24px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;            
+            overflow: hidden;
+            background: #fff;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+        }
+    }
+
+    .account-header-bottom {
+        background-color: #1469c7;
+        box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+        padding: 8px 20px 8px 100px;
+        height: 34px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.account-select-wrapper {
+    background: #fff;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 12px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    .login-label {
+        color: #333;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .account-select {
+        border: none;
+        background: transparent;
+        font-size: 12px;
+        height: 20px;
+        cursor: pointer;
+
+        &:focus {
+            outline: none;
+            box-shadow: none;
+        }
+    }
+}
+
+::ng-deep ng-select {
+    font-size: 12px !important;
+    line-height: 20px !important;
+}
+
+::ng-deep .ng-select.account-select .ng-select-container {
+    height: 20px !important;
+    min-height: 20px !important;
+    font-size: 11px !important;
+    padding: 0 4px !important;
+    display: flex;
+    align-items: center;
+}
+
+::ng-deep .ng-select.account-select .ng-value-container {
+    height: 20px !important;
+    min-height: 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 2px !important;
+}
+
+::ng-deep .ng-select.account-select .ng-value {
+    display: flex !important;
+    align-items: center !important;
+    line-height: 20px !important;
+}
+
+::ng-deep .ng-select.account-select .ng-placeholder {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+    font-size: 11px !important;
+}
+
+::ng-deep .ng-select.account-select .ng-input {
+    display: none !important;
+}
+
+::ng-deep .ng-select.account-select .ng-arrow-wrapper {
+    height: 18px !important;
+    width: 12px !important;
+    display: flex;
+    align-items: center;
+}
+
+::ng-deep .ng-select.account-select .ng-arrow {
+    border-width: 3px 3px 0 3px !important;
+}

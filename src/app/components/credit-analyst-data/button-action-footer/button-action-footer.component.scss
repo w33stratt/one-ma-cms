@@ -1,0 +1,17 @@
+.fixed-bottom-container {
+  left: 0;
+  bottom: 0;
+  position: fixed;
+  z-index: 1000;
+  background: linear-gradient(180deg, #FFFFFF 0%, #DFF7FF 100%);
+
+  .button-container {
+    width: 100vw;
+    padding: 16px 72px;
+    box-shadow: 4px 0px 8px rgba(0, 0, 0, 0.16);
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    align-items: center;
+  }
+}

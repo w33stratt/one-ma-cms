@@ -1,0 +1,71 @@
+aside.sidebar {
+    position: fixed;
+    z-index: 21;
+
+    &>.card {
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .card-header {
+        height: 40px;
+        line-height: 20px;
+        width: 196px;
+        background: #1469c7;
+        border-radius: 8px 8px 0px 0px;
+        color: #ffffff;
+        text-align: center;
+        font-weight: 700;
+        transition: width 100ms ease-in-out;
+    }
+
+    .card-body {
+        font-size: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5em;
+        max-height: calc(100vh - 170px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #e2e2e2 #fff;
+
+        &>a:hover {
+            text-decoration: none;
+        }
+
+        &>a.active span {
+            font-weight: 700;
+            color: #1469c7;
+        }
+
+        span:nth-child(2) {
+            margin-left: 0.2em;
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    aside.sidebar {
+        .card-header {
+            width: 85px;
+        }
+
+        .card-body {
+            opacity: 0;
+            display: none;
+            transition: opacity 1s ease;
+        }
+
+        &.show {
+            .card-header {
+                width: 196px;
+            }
+
+            .card-body {
+                opacity: 100;
+                display: flex;
+            }
+        }
+    }
+}

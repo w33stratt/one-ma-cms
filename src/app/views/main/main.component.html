@@ -1,0 +1,28 @@
+<div class="mobile-container">
+    <app-account-header [userProfile]="userProfile()" [loading]="userLoading()" [error]="userError()"
+        (roleChanged)="onRoleChanged($event)">
+    </app-account-header>
+
+    <!-- Tombol refresh token manual -->
+    <div class="my-3 text-center p-2">
+        <button class="btn btn-primary" [disabled]="isRefreshing" (click)="refreshToken()">
+            Refresh Token
+            <span *ngIf="isRefreshing" class="spinner-border spinner-border-sm ms-2"></span>
+        </button>
+        <div *ngIf="success !== null" class="mt-2">
+            {{ success ? 'Refresh berhasil' : 'Refresh gagal' }}
+        </div>
+    </div>
+
+    @if (menus().length) {
+    <div class="col-12">
+        <div class="row mt-4 p-2">
+            @for (m of menus(); track trackByIndex($index, m)) {
+            <div class="col-3 col-md-2 mb-3 text-center">
+                <menu-item [menu]="m"></menu-item>
+            </div>
+            }
+        </div>
+    </div>
+    }
+</div>

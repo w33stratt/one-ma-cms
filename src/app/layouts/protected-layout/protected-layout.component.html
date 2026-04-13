@@ -1,0 +1,10 @@
+<router-outlet></router-outlet>
+
+@if (validatingToken(); as isValidating) {
+@if (isValidating) {
+<div class="d-flex flex-column justify-content-center align-items-center vh-100">
+    <img src="assets/icons/gear-100px.gif" alt="" />
+    <div class="validating-text">Validating Token</div>
+</div>
+}
+}

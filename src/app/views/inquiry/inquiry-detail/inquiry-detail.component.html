@@ -1,0 +1,119 @@
+<div class="mobile-container">
+    <div class="fixed-top-container">
+        <title-header [menu]="{title: 'Detail Inquiry', link: '..'}"></title-header>
+        <div class="tabset-container-overflow">
+            <tabset type="pills" class="shadow-b tab-pengajuan" #pengajuanTabs>
+                <tab id="Summary" (selectTab)="onSelectTab(tab.Summary)">
+                    <ng-template tabHeading>
+                        <div class="d-flex align-items-center gap-1">
+                            <span>Summary</span>
+                        </div>
+                    </ng-template>
+                    <div class="pengajuan-content overflow-auto">
+                        <app-inquiry-summary></app-inquiry-summary>
+                    </div>
+                </tab>
+                <tab id="HistoryApproval">
+                    <ng-template tabHeading>
+                        <div class="d-flex align-items-center gap-1">
+                            <span>History Approval</span>
+                        </div>
+                    </ng-template>
+                    <div class="pengajuan-content overflow-auto">
+                        <app-inquiry-history-approval></app-inquiry-history-approval>
+                    </div>
+                </tab>
+                <tab id="PreScreening">
+                    <ng-template tabHeading>
+                        <div class="d-flex align-items-center gap-1">
+                            <span>Pre-Screening</span>
+                        </div>
+                    </ng-template>
+                    <div class="pengajuan-content overflow-auto">
+                        <app-inquiry-prescreening></app-inquiry-prescreening>
+                    </div>
+                </tab>
+                <tab id="Konsumen">
+                    <ng-template tabHeading>
+                        <div class="d-flex align-items-center gap-1">
+                            <span>Konsumen</span>
+                        </div>
+                    </ng-template>
+                    <div class="pengajuan-content overflow-auto">
+                        <app-inquiry-konsumen></app-inquiry-konsumen>
+                    </div>
+                </tab>
+                <tab id="General">
+                    <ng-template tabHeading>
+                        <div class="d-flex align-items-center gap-1">
+                            <span>General</span>
+                        </div>
+                    </ng-template>
+                    <div class="pengajuan-content overflow-auto">
+                       <app-inquiry-general></app-inquiry-general>
+                    </div>
+                </tab>
+                <tab id="FAP">
+                    <ng-template tabHeading>
+                        <div class="d-flex align-items-center gap-1">
+                            <span>FAP</span>
+                        </div>
+                    </ng-template>
+                    <div class="pengajuan-content overflow-auto">
+                        <app-inquiry-fap></app-inquiry-fap>
+                    </div>
+                </tab>
+                <tab id="ECNPenjamin">
+                    <ng-template tabHeading>
+                        <div class="d-flex align-items-center gap-1">
+                            <span>ECN & Penjamin</span>
+                        </div>
+                    </ng-template>
+                    <div class="pengajuan-content overflow-auto">
+                        <app-inquiry-ecn-penjamin></app-inquiry-ecn-penjamin>
+                    </div>
+                </tab>
+                <tab id="MatchingResult">
+                    <ng-template tabHeading>
+                        <div class="d-flex align-items-center gap-1">
+                            <span>Matching Result</span>
+                        </div>
+                    </ng-template>
+                    <div class="pengajuan-content overflow-auto">
+                        <app-inquiry-matching-result></app-inquiry-matching-result>
+                    </div>
+                </tab>
+                <tab id="Collateral">
+                    <ng-template tabHeading>
+                        <div class="d-flex align-items-center gap-1">
+                            <span>Collateral</span>
+                        </div>
+                    </ng-template>
+                    <div class="pengajuan-content overflow-auto">
+                        <app-inquiry-collateral></app-inquiry-collateral>
+                    </div>
+                </tab>
+                <tab id="LoanData">
+                    <ng-template tabHeading>
+                        <div class="d-flex align-items-center gap-1">
+                            <span>Loan Data</span>
+                        </div>
+                    </ng-template>
+                    <div class="pengajuan-content overflow-auto">
+                        <app-inquiry-loan-data></app-inquiry-loan-data>
+                    </div>
+                </tab>
+                <tab id="Penyimpangan">
+                    <ng-template tabHeading>
+                        <div class="d-flex align-items-center gap-1">
+                            <span>Penyimpangan</span>
+                        </div>
+                    </ng-template>
+                    <div class="pengajuan-content overflow-auto">
+                        <app-inquiry-penyimpangan></app-inquiry-penyimpangan>
+                    </div>
+                </tab>
+            </tabset>
+        </div>
+    </div>
+</div>

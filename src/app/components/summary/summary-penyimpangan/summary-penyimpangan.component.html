@@ -1,0 +1,43 @@
+<section class="border-0" id="inquiry-penyimpangan" *ngIf="!isLoading">
+    <div class="card box-shadow p-0 mb-2">
+        <div class="card-body p-3">
+            <span class="fs-14 text-bcaf-blue"><strong>List Penyimpangan</strong></span>
+            <ng-container *ngIf="hasPenyimpangan">
+                <hr class="mb-3 mt-1">
+                <div *ngFor="let p of data.penyimpangan">
+                    <div class="mb-2">
+                        <div class="fs-12">
+                            {{ p.description }} - <strong>{{ p.deviationCode }}</strong>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="!hasPenyimpangan">
+                <div class="border-info br-8 text-info text-center p-1 fs-12 my-2">
+                    Tidak ada Penyimpangan
+                </div>
+            </ng-container>
+        </div>
+    </div>
+
+    <div class="card box-shadow p-0 mb-2">
+        <div class="card-body p-3">
+            <span class="fs-14 text-bcaf-blue mt-3"><strong>Penyimpangan Tambahan</strong></span>
+            <ng-container *ngIf="hasPenyimpanganLainnya">
+                <hr class="mb-3 mt-1">
+                <div *ngFor="let p of data.penyimpanganLainnya">
+                    <div class="mb-2">
+                        <div class="fs-12">
+                            {{ p.deviationLevel | uppercase}} - {{ p.description }}
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="!hasPenyimpanganLainnya">
+                <div class="border-info br-8 text-info text-center p-1 fs-12 my-2">
+                    Tidak ada Penyimpangan Lainnya
+                </div>
+            </ng-container>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,8 @@
+<div class="card-container">
+        <h6 class="title">Review</h6>
+        <div class="line-separator mb-3"></div>
+        <app-custom-table [tableData]="listData" [tableConfigs]="tableConfigs" [isLoading]="isLoading"
+                (actionClick)="getReviewCA($event)"></app-custom-table>
+        <app-pagination [totalRecord]="paginationParams.totalRecord" (pageSize)="onPageSizeChange($event)"
+                (activePage)="onActivePageChange($event)"></app-pagination>
+</div>

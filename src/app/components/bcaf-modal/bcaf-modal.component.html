@@ -1,0 +1,38 @@
+<div class="modal-body overflow w-320px">
+    <div class="icon-over">
+        @if (config.icon) {
+        <div class="modal-icon over">
+            <img [src]="config.icon" alt="" />
+        </div>
+        }
+
+        <div class="modal-title" [innerHTML]="config.title"></div>
+
+        @if (config.description) {
+        <div class="modal-desc mt-1" [innerHTML]="config.description"></div>
+        }
+
+        @if (config.infoDescription) {
+        <div class="modal-desc fs-14 {{ config.classInfo }}">{{ config.infoDescription }}</div>
+        }
+
+        @if (config.type !== 'notification') {
+        @if (config.type === 'confirmation') {
+        <div class="modal-btn-container {{ config.buttonStyle }} {{ config.type }}">
+            <button (click)="onCancel()" class="btn cancel-btn btn-bcaf secondary-outline">
+                {{ config.cancelLabel }}
+            </button>
+            <button (click)="onConfirm()" class="btn confirm-btn btn-bcaf primary">
+                {{ config.confirmLabel }}
+            </button>
+        </div>
+        } @else if (config.type === 'info') {
+        <div class="modal-btn-container {{ config.type }}">
+            <button (click)="onCancel()" class="btn btn-bcaf primary w-100">
+                {{ config.confirmLabel }}
+            </button>
+        </div>
+        }
+        }
+    </div>
+</div>

@@ -1,0 +1,170 @@
+$bcaf-blue: #1469c7;
+$base-text-color: #717171;
+$disabled-text: #a0a0a0;
+$tortoise: #3db9cc;
+
+.text-bcaf-blue {
+  color: $bcaf-blue;
+}
+
+.text-pending {
+  font-size: 10px;
+  color: #ffaa57;
+}
+
+.text-cmo-cancel {
+  font-size: 10px;
+  color: #d9534f;
+}
+
+.text-draft {
+  font-size: 10px;
+  color: #717171;
+}
+
+.text-awc {
+  font-size: 10px;
+  color: #6fcf97;
+}
+
+.text-aplikasi-in {
+  font-size: 14px;
+  color: #3db9cc;
+
+  @media (max-width: 576px) {
+    font-size: 12px;
+  }
+}
+
+
+.text-failed {
+  color: red;
+}
+
+.text-matching {
+  color: $bcaf-blue;
+}
+
+.text-tortoise {
+  color: $tortoise;
+}
+
+.fc-black {
+  color: #000;
+}
+
+.fs-10 {
+  font-size: 10px;
+}
+
+.fs-12 {
+  font-size: 12px !important;
+}
+
+.fs-14 {
+  font-size: 14px;
+}
+
+.fs-16 {
+  font-size: 16px;
+}
+
+.fs-20 {
+  font-size: 20px;
+}
+
+.fw-700 {
+  font-weight: 700;
+}
+
+.fw-600 {
+  font-weight: 600;
+}
+
+.fw-400 {
+  font-weight: 400;
+}
+
+.lh-1 {
+  line-height: 1;
+}
+
+.lh-15 {
+  line-height: 1.5;
+}
+
+.text-blur {
+  color: #A0A0A0;
+}
+
+// Colors Class
+.text-status {
+  &.ENTRY {
+    color: #3db9cc !important;
+  }
+
+  &.CMO {
+    color: #00cf03 !important;
+  }
+
+  &.CMO_DRAFT {
+    color: #1ed4e6 !important;
+  }
+
+  &.CMO_CANCEL {
+    color: #ffc412 !important;
+  }
+
+  &.CMO_CANCEL_INITIATION {
+    color: #a11d00 !important;
+  }
+
+  &.BM_PENDING {
+    color: #fc8e0b !important;
+  }
+
+  &.BM_REJECT {
+    color: #a11d00 !important;
+  }
+
+  &.BM {
+    color: #e88700 !important;
+  }
+
+  &.BM_CANCEL_PERMANENT {
+    color: #b3b3b3 !important;
+  }
+
+  &.BM_CANCEL {
+    color: #b3b3b3 !important;
+  }
+
+  &.CHECKER_PENDING {
+    color: #a11d00 !important;
+  }
+
+  &.CHECKER {
+    color: #3366ff !important;
+  }
+
+  &.CHECKER_REJECT {
+    color: #a11d00 !important;
+  }
+
+  &.MA {
+    color: #ff9421 !important;
+  }
+}
+
+
+.text-success-light {
+  color: #2CB45B;
+}
+
+.text-danger-light {
+  color: #EE5353;
+}
+
+.text-select-disable {
+  color: #a0a0a0;
+}

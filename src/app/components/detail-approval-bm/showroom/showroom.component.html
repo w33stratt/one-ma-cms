@@ -1,0 +1,67 @@
+<div class="card custom-card mt-3">
+    <div class="card-body">
+        <div class="text-bcaf-blue fw-bold fs-14">Showroom</div>
+        <hr class="mb-3 mt-1">
+        <!-- Row 1 -->
+        <div class="row g-3 fs-14 align-items-center">
+            <!-- CMO -->
+            <div class="col d-flex align-items-center flex-nowrap">
+                <div class="flex-grow-1 text-truncate">
+                    <app-display-data label="CMO" value="Rana Haviz" display="column"></app-display-data>
+                </div>
+                <span class="rating-badge">
+                    <img class="mx-2" src="assets/icons/star.svg" alt="star" />
+                    <span class="rating-text">4.5</span>
+                </span>
+            </div>
+        </div>
+        <div class="text-bcaf-blue fw-bold fs-14 mt-2">Foto Bpkb</div>
+        <hr class="mb-3 mt-1">
+        <div class="row">
+            <div class="col-12">
+                <div class="div-row-2">
+                    <div class="my-1">
+                        <app-document-preview [imgSrc]="null" sizeClass="half"
+                            [previewOnly]="true"></app-document-preview>
+                    </div>
+                    <div class="my-1">
+                        <app-document-preview [imgSrc]="" sizeClass="half" [previewOnly]="true"></app-document-preview>
+                    </div>
+                    <div class="my-1">
+                        <app-document-preview [imgSrc]="" sizeClass="half" [previewOnly]="true"></app-document-preview>
+                    </div>
+                    <div class="my-1">
+                        <app-document-preview [imgSrc]="" sizeClass="half" [previewOnly]="true"></app-document-preview>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div>
+            <div class="row mb-3 row-gap-2">
+                <app-display-data label="No. BPKB" [value]="'GI7000T7'"></app-display-data>
+                <app-display-data label="No. Polisi" [value]="'B 1238 AC'"></app-display-data>
+                <app-display-data label="No. Mesin" [value]="'TR0865-AS658394-000003'"></app-display-data>
+                <app-display-data className="col-12" label="No. Rangka" [value]="'GD1RRVF858298352-7595GD1RRVF858298352'"></app-display-data>
+            </div>
+            <div class="text-bcaf-blue fw-bold fs-14">Foto STNK, Form A, & Faktur</div>
+            <hr class="mb-3 mt-1">
+            <div class="row mb-3 row-gap-2">
+                <app-display-data label="Merk" [value]="'Lexus'"></app-display-data>
+                <app-display-data label="Model" [value]="'RX'"></app-display-data>
+                <app-display-data label="Tipe" [value]="'dummy'"></app-display-data>
+                <app-display-data label="Nama Komersial/tipe 2" [value]="'GD1RRVF858298352-7595'"></app-display-data>
+                <app-display-data label="Tahun Kendaraan" [value]="'dummy'"></app-display-data>
+                <app-display-data label="Peruntukan Kendaraan" [value]="'dummy'"></app-display-data>
+                <app-display-data label="Tujuan penggunaan kendaraan" [value]="'dummy'"></app-display-data>
+                <app-display-data label="Warna" [value]="'dummy'"></app-display-data>
+                <app-display-data label="Odometer" [value]="'dummy'"></app-display-data>
+                <app-display-data label="CC" [value]="'dummy'"></app-display-data>
+                <app-display-data label="Fuel" [value]="'dummy'"></app-display-data>
+                <app-display-data label="Jenis Mobil" [value]="'dummy'"></app-display-data>
+                <app-display-data label="BPKB Atas Nama" [value]="'dummy'"></app-display-data>
+                <app-display-data label="NIK" [value]="'dummy'"></app-display-data>
+                <app-display-data label="Hubungan dg. Konsumen" [value]="'dummy'"></app-display-data>
+            </div>
+        </div>
+    </div>
+</div>

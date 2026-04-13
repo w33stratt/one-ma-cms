@@ -1,0 +1,10 @@
+<div class="fixed-bottom-container">
+    <div class="button-container">
+        @for (config of buttonConfigs; track config.label) {
+        <button type="button" [class]="config.styleClass" [disabled]="config.disabled"
+            (click)="onButtonClick(config.action)">
+            {{ config.label }}
+        </button>
+        }
+    </div>
+</div>

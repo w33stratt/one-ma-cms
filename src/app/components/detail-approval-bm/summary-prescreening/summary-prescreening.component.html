@@ -1,0 +1,35 @@
+<h6 class="fw-bold pt-3 fs-16">Summary Pre-Screening</h6>
+<div class="card card-section mt-3 mb-4">
+    <div class="card-body p-3">
+        <h6 class="fw-bold pt-2 fs-14 text-bcaf-blue">Data Konsumen</h6>
+        <hr>
+        <div class="row mb-3 row-gap-2">
+            <app-display-data label="KYC" value="Clean" valueClass="text-success fw-bold" display="column">
+            </app-display-data>
+            <app-display-data label="Scoring" value="Approve" valueClass="text-success fw-bold" display="column">
+            </app-display-data>
+            <app-display-data label="Watchlist Konsumen" value="Clean" valueClass="text-success fw-bold"
+                display="column">
+                <ng-template #suffixTpl>
+                    <a class="text-primary ms-1" (click)="openWatchlistKonsumenModal()">Lihat Detail</a>
+                </ng-template>
+            </app-display-data>
+            <app-display-data label="Cluster" value="A" valueClass="fw-bold" display="column">
+                <ng-template #suffixTpl>
+                    <a class="text-primary" (click)="openClusterDetailModal()">Lihat Detail</a>
+                </ng-template>
+            </app-display-data>
+            <app-display-data label="M-Survey Konsumen" value="Belum Dilakukan Survey"
+                valueClass="text-secondary fw-bold" display="column">
+                <ng-template #suffixTpl>
+                    <a class="text-primary" (click)="goToMSurveyDetail()">Lihat Detail</a>
+                </ng-template>
+            </app-display-data>
+            <app-display-data label="Kode Pos" value="Alamat berada di wilayah" valueClass="fw-bold" display="column">
+                <ng-template #suffixTpl>
+                    <span class="text-danger fw-bold ms-1">red zone</span>
+                </ng-template>
+            </app-display-data>
+        </div>
+    </div>
+</div>

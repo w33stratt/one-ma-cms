@@ -1,0 +1,81 @@
+<div *ngIf="!deleted" class="document-preview {{ sizeClass }} {{ isModified ? 'is-modified' : '' }}"
+    [ngClass]="{'is-invalid': isInvalid, 'document-preview-pdf-qa':fileType === 'pdf' && rotateButton}">
+
+    <button class="btn-img" *ngIf="!imgSrc" (click)="openUploadModal()"
+        [class.d-none]="uploading || loadingICR || fetching">
+        <div class="doc-img-container" [class.pointer]="!previewOnly">
+            <img class="img-placeholder" src="assets/icons/image-placeholder.svg" alt="" srcset="" />
+        </div>
+    </button>
+
+    <div class="doc-img-container" *ngIf="!!imgSrc">
+        <ng-container *ngIf="fileType === 'image'">
+            <ng-container *ngTemplateOutlet="actionButton"></ng-container>
+            <div class="image-container" #docImage>
+                <ng-container *ngIf="sizeClass === 'large'">
+                    <lib-ngx-image-zoom [thumbImage]="thumbImgSrc" zoomMode="toggle-click" [fullImage]="imgSrc"
+                        [magnification]="1.2" [enableScrollZoom]="true"></lib-ngx-image-zoom>
+                </ng-container>
+                <ng-container *ngIf="sizeClass !== 'large'">
+                    <img class="doc-image br-8" [src]="thumbImgSrc || imgSrc" alt="" srcset="">
+                </ng-container>
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="fileType === 'pdf'">
+            <ng-container *ngTemplateOutlet="actionButton"></ng-container>
+            <div class="w-100 pdf-viewer-container" *ngIf="!!imgSrc">
+                <pdf-viewer [src]="imgSrc" [zoom]="zoomScale" [render-text]="false" [original-size]="false"
+                    [rotation]="degPDF"></pdf-viewer>
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="fileType === 'other'">
+            <div>File not supported</div>
+        </ng-container>
+
+        <div class="loading-icr" *ngIf="loadingICR">
+            <img src="./assets/icons/scanning-loader.gif" alt="" srcset="">
+            <span>Membaca File</span>
+        </div>
+    </div>
+    <div class="loading-upload" *ngIf="uploading && !loadingRemove">
+        <img src="./assets/icons/uploader.gif" alt="" srcset="">
+        <span>Sedang mengunggah</span>
+    </div>
+    <div class="loading-upload" *ngIf="loadingRemove && !uploading">
+        <img src="./assets/icons/loading.gif" alt="" srcset="">
+        <span>Mohon tunggu</span>
+    </div>
+    <div class="app-img-loading" app-img-loading *ngIf="fetching"></div>
+</div>
+
+<ng-template #actionButton>
+    <div>
+        <button *ngIf="fileType === 'image' && rotateButton" class="btn-icon doc-rotate-button"
+            (click)="setOrientation()">
+            <img src="assets/icons/rotate-right.png" alt="">
+        </button>
+        <button *ngIf="fileType === 'pdf' && rotateButton" class="btn-icon doc-rotate-button"
+            (click)="setOrientationPDF()">
+            <img src="assets/icons/rotate-right.png" alt="">
+        </button>
+        <button *ngIf="fileType === 'pdf' && rotateButton" class="btn-icon doc-rotate-button"
+            (click)="setOrientationPDF()">
+            <img src="assets/icons/rotate-right.png" alt="">
+        </button>
+        <button class="btn-icon doc-zoom-out-button " *ngIf="fileType === 'pdf' && rotateButton"
+            [class.disabled]="zoomScale <=1" (click)="zoomOutDoc()">
+            <img src="./assets/icons/btn-min.png" alt="" srcset="">
+        </button>
+        <button class="btn-icon doc-zoom-in-button " *ngIf="fileType === 'pdf' && rotateButton" (click)="zoomInDoc()">
+            <img src="./assets/icons/btn-plus.png" alt="" srcset="">
+        </button>
+        <button class="btn-icon doc-action-button" (click)="onActionClick()"
+            [class.d-none]="uploading || loadingICR || fetching">
+            <img *ngIf="!previewOnly" src="assets/icons/doc-action-button.svg" alt="" srcset="">
+            <img *ngIf="previewOnly" src="assets/icons/fullscreen.svg" alt="" srcset="">
+        </button>
+
+    </div>
+</ng-template>

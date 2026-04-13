@@ -1,0 +1,33 @@
+<div class="">
+    <app-konsumen-info></app-konsumen-info>
+    <app-prescreening-dukcapil></app-prescreening-dukcapil>
+    <app-prescreening-watchlist-konsumen></app-prescreening-watchlist-konsumen>
+    <app-prescreening-matching-external></app-prescreening-matching-external>
+    <app-prescreening-engine-scoring></app-prescreening-engine-scoring>
+    <app-prescreening-slik [appId]="appId"></app-prescreening-slik>
+    <app-prescreening-history-ro-konsumen></app-prescreening-history-ro-konsumen>
+    <app-prescreening-m-survey-konsumen [appId]="appId"></app-prescreening-m-survey-konsumen>
+    <app-prescreening-zona-kodepos></app-prescreening-zona-kodepos>
+    <app-prescreening-plafond-kkb></app-prescreening-plafond-kkb>
+    <app-prescreening-analisa-lima-c></app-prescreening-analisa-lima-c>
+    <div class="row my-3">
+        <!-- Reject -->
+        <div class="col-6 pr-2">
+            <button class="btn-bcaf btn-bcaf-danger-outline w-100 mt-2 mb-2">
+                Reject
+            </button>
+        </div>
+        <!-- AWC -->
+        <div class="col-6 pl-2">
+            <button class="btn-bcaf btn-bcaf-outline w-100 mt-2 mb-2">
+                AWC
+            </button>
+        </div>
+        <!-- Approve / Lanjutkan -->
+        <div class="col-12">
+            <button class="btn-bcaf btn-bcaf-primary w-100 mt-2 mb-2">
+                Approve
+            </button>
+        </div>
+    </div>
+</div>

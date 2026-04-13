@@ -1,0 +1,28 @@
+<section class="border-0" id="summary-summary" *ngIf="!isLoading">
+    <!-- Summary AWAL -->
+    <app-summary-awal></app-summary-awal>
+
+    <!-- Revisi Kontrak -->
+    <h6 class="fw-bold pt-3 fs-16 mb-3 mt-3">Summary Revisi Kontrak</h6>
+    <app-custom-table class="mt-3" [tableData]="data.summaryKontrak" [tableConfigs]="tableConfigs"
+        [isLoading]="isLoading"></app-custom-table>
+
+    <!-- Summary Prescreening -->
+    <app-summary-prescreening></app-summary-prescreening>
+
+    <!-- Profile Konsumen -->
+    <h6 class="fw-bold pt-3 fs-16 mb-3 mt-3">Profile Konsumen</h6>
+    <app-profile-konsumen></app-profile-konsumen>
+
+    <!-- Analisa 5C -->
+    <h6 class="fw-bold pt-3 fs-16 mb-3 mt-3">Analisa 5C</h6>
+    <app-analisa-lima-c></app-analisa-lima-c>
+
+    <!-- Penyimpangan -->
+    <h6 class="fw-bold pt-3 fs-16 mb-3 mt-3">Penyimpangan</h6>
+    <app-penyimpangan></app-penyimpangan>
+
+    <!-- Hasil Analisa BM dan CMO -->
+    <h6 class="fw-bold pt-3 fs-16 mb-3 mt-3">Hasil Analisa BM dan CMO</h6>
+    <app-hasil-analisa-bm-cmo></app-hasil-analisa-bm-cmo>
+</section>

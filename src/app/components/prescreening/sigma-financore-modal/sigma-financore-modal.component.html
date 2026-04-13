@@ -1,0 +1,38 @@
+<div class="matching-card p-3">
+    <div class="modal-header border-0 pb-1">
+        <h6 class="modal-title w-100 text-center fw-bold text-secondary">
+            Matching di Sigma Financore
+        </h6>
+        <button type="button" class="btn-close" aria-label="Close" (click)="close()">
+            <img src="assets/icons/close-btn.svg" alt="close" />
+        </button>
+    </div>
+    <!-- APP ID -->
+    <p class="mb-3 text-bcaf-blue">
+        APP ID :
+        <span class="app-id">
+            {{ sigmaFinancore?.appId }}
+        </span>
+    </p>
+    <!-- Table -->
+    <div class="table-responsive">
+        <table class="table table-sm table-borderless mb-0">
+            <thead>
+                <tr class="table-primary text-secondary small">
+                    <th class="text-start">Keterangan</th>
+                    <th class="text-center">CMO Branch</th>
+                    <th class="text-center">Status Aprova</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="keterangan-cell text-start">
+                        {{ sigmaFinancore?.keterangan }}
+                    </td>
+                    <td class="text-center">{{ sigmaFinancore?.statusBpkb }}</td>
+                    <td class="text-center">{{ sigmaFinancore?.alasan }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

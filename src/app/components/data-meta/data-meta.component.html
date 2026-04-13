@@ -1,0 +1,38 @@
+<section class="info-container card-with-shadow" *ngIf="data">
+    <div class="d-flex flex-wrap fs-12">
+        <div class="col-12 col-md-2 col-lg-2">
+            <span>Konsumen : </span>
+            <span>{{ data?.konsumen }}</span>
+        </div>
+
+        <div class="col-12 col-md-2 col-lg-2">
+            <span>CMO : </span>
+            <span>{{ data?.cmo }}</span>
+            <span class="rating-badge">
+                <img src="assets/icons/star.svg"> 4.5
+            </span>
+        </div>
+
+        <div class="col-12 col-md-2 col-lg-2">
+            <span>BM : </span>
+            <span>{{ data?.bm }}</span>
+            <span class="rating-badge">
+                <img src="assets/icons/star.svg"> 4.5
+            </span>
+        </div>
+
+        <div class="col-12 col-md-2 col-lg-2">
+            <span>Cabang : </span>
+            <span>{{ data?.cabang }}</span>
+        </div>
+
+        <div class="col-12 col-md-2 col-lg-2">
+            <span>KCU / Dealer / Showroom : </span>
+            <span>{{ data?.dealer }}</span>
+        </div>
+
+        <div class="col-12 col-md-2 col-lg-2">
+            <button class="review-btn">Review CA</button>
+        </div>
+    </div>
+</section>

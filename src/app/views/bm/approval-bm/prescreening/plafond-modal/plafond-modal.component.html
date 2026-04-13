@@ -1,0 +1,21 @@
+<div class="modal-content plafond-modal shadow">
+    <!-- Header -->
+    <div class="modal-header bg-light-blue d-flex justify-content-center align-items-center">
+        <h5 class="modal-title fw-bold text-dark mb-0">Plafond KKB</h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="close()">
+            <img src="assets/icons/close-btn.svg" alt="close" />
+        </button>
+    </div>
+    <!-- Body -->
+    <div class="modal-body">
+        <div class="plafond-item d-flex justify-content-between align-items-center mb-3">
+            <span class="text-muted">Sisa Plafond</span>
+            <span class="fw-bold text-dark">Rp {{ sisaPlafond | number:'1.0-0' }}</span>
+        </div>
+        <hr class="my-2" />
+        <div class="plafond-item d-flex justify-content-between align-items-center">
+            <span class="text-muted">Proyeksi Sisa Plafond</span>
+            <span class="fw-bold text-dark">Rp {{ proyeksiSisaPlafond | number:'1.0-0' }}</span>
+        </div>
+    </div>
+</div>

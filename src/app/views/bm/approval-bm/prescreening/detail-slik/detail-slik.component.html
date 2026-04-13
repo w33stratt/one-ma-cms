@@ -1,0 +1,23 @@
+<div class="mobile-container with-title-search-header">
+    <div class="fixed-top-container">
+        <title-header [menu]="{ title: 'Detail SLIK', link: backLink }"></title-header>
+    </div>
+    <div class="card-body">
+        <div class="slik-container card shadow-sm p-3">
+            <h6 class="text-bcaf-blue fw-600 mb-2">SLIK Konsumen</h6>
+            <hr class="mb-3 mt-1">
+            <ng-container *ngFor="let group of slikData">
+                <div class="slik-group">
+                    <div class="group-title">{{ group.title }}</div>
+                    <div *ngFor="let item of group.items; let i = index" class="slik-item"
+                        [ngClass]="{ 'alt-bg': i % 2 !== 0, 'disabled': !item.downloadable }">
+                        <span>{{ item.name }} {{ item.individuId }}</span>
+                        <button class="icon-btn" [disabled]="!item.downloadable" (click)="onDownload(item.individuId)">
+                            <img [src]="getIconPath('download')" alt="download" class="icon" />
+                        </button>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+</div>

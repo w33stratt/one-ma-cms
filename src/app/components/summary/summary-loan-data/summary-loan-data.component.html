@@ -1,0 +1,209 @@
+<section class="border-0" id="inquiry-loan-data" *ngIf="!isLoading">
+    <div class="card box-shadow p-0 mb-2">
+        <div class="card-body p-3">
+            <div id="loanData" class="mb-2">
+                <span class="fs-14 text-bcaf-blue"><strong>Data Pengajuan</strong></span>
+                <hr class="mb-3 mt-1">
+
+                <div class="row mb-3 row-gap-2">
+                    <app-display-data label="Paket" [value]="data.packet"></app-display-data>
+                    <app-display-data label="Paket DP" [value]="data.paketDp"></app-display-data>
+                    <app-display-data label="Tenor (Bulan)" [value]="data.tenor"></app-display-data>
+                    <app-display-data label="OTR" [value]="data.otr | number" prefix="Rp."></app-display-data>
+                    <app-display-data label="% DP" [value]="data.uangMukaPersen"></app-display-data>
+                    <app-display-data label="Nominal DP" [value]="data.uangMuka | number"
+                        prefix="Rp."></app-display-data>
+                    <app-display-data label="Residual Value" [value]="data.residual | number"
+                        prefix="Rp."></app-display-data>
+                    <app-display-data label="Pokok Hutang'"
+                        [value]="data.calculationResult?.JumlahPokokPinjaman | number" prefix="Rp."></app-display-data>
+                    <app-display-data label="Total Pokok Hutang'"
+                        [value]="data.calculationResult?.JumlahHutang | number" prefix="Rp."></app-display-data>
+                    <hr class="mb-3 mt-1">
+                    <app-display-data label="Loan Type" [value]="data.loanType"></app-display-data>
+                    <app-display-data label="Flat Rate %"
+                        [value]="data.flatRate | number : '1.0-32'"></app-display-data>
+                    <app-display-data label="Effective Rate %"
+                        [value]="data.effectiveRate | number : '1.0-32'"></app-display-data>
+                    <hr class="mb-3 mt-1">
+                    <app-display-data label="Biaya Admin" [value]="data.biayaAdmin | number"
+                        prefix="Rp."></app-display-data>
+                    <app-display-data label="Admin Payment" [value]="data.paymentTypeBiayaAdmin"></app-display-data>
+                    <hr class="mb-3 mt-1">
+                    <app-display-data label="% Provisi" [value]="data.provisiPersen"></app-display-data>
+                    <app-display-data label="Nominal Provisi" [value]="data.biayaProvisi | number"
+                        prefix="Rp."></app-display-data>
+                    <app-display-data label="Provisi Payment" [value]="data.paymentTypeProvisi"></app-display-data>
+                </div>
+
+                <span class="fs-14 text-bcaf-blue"><strong>Asuransi Mobil</strong></span>
+                <hr class="mb-3 mt-1">
+                <ng-container *ngIf="data.selfCover">
+                    <div class="row mb-3 row-gap-2">
+                        <app-display-data [label]="'Asuransi Mobil'" [value]="'Self Cover'"></app-display-data>
+                    </div>
+                </ng-container>
+                <ng-container *ngIf="!data.selfCover">
+                    <div>
+                        <div class="row mb-3 row-gap-2">
+                            <app-display-data label="Asuransi Mobil"
+                                [value]="data.perusahaanAsuransiKendaraan"></app-display-data>
+                            <app-display-data label="Branch"
+                                [value]="data.cabangPerusahaanAsuransiKendaraan"></app-display-data>
+                        </div>
+                    </div>
+                    <span class="fs-14 text-bcaf-blue"><strong>Detail Asuransi Mobil ({{data.detailCarInsurance.length}}
+                            Tahun)</strong></span>
+                    <hr class="mb-3 mt-1">
+                    <tabset type="pills">
+                        <tab heading="All">
+                            <div class="row mb-3 row-gap-2">
+                                <app-display-data label="Tipe Asuransi"
+                                    [value]="data.masterDetailCarInsurance.typeAsuransi"></app-display-data>
+                                <app-display-data label="Perluasan"
+                                    [value]="data.masterDetailCarInsurance.perluasan"></app-display-data>
+                                <app-display-data label="Deduction"
+                                    [value]="data.masterDetailCarInsurance.percentDeduction"
+                                    suffix="%"></app-display-data>
+                                <app-display-data label="Nominal"
+                                    [value]="data.masterDetailCarInsurance.nominalDeduction"
+                                    prefix="Rp."></app-display-data>
+                                <app-display-data *ngIf="data.masterDetailCarInsurance.paymentType === '0'"
+                                    label="Insurance Payment" [value]="'Prepaid'"></app-display-data>
+                                <app-display-data *ngIf="data.masterDetailCarInsurance.paymentType === '1'"
+                                    label="Insurance Payment" [value]="'On Loan'"></app-display-data>
+                            </div>
+                        </tab>
+                        <tab *ngFor="let insurance of data.shownCarInsurance; let i = index" heading="{{ i + 1 }}">
+                            <div class="row mb-3 row-gap-2">
+                                <app-display-data label="Tipe Asuransi"
+                                    [value]="insurance.typeAsuransi"></app-display-data>
+                                <app-display-data label="Perluasan" [value]="insurance"></app-display-data>
+                                <app-display-data label="Deduction" [value]="insurance.percentDeduction"
+                                    suffix="%"></app-display-data>
+                                <app-display-data prefix="Rp." label="Nominal"
+                                    [value]="insurance.nominalDeduction"></app-display-data>
+                                <app-display-data *ngIf="insurance.paymentType === '0'" label="Insurance Payment"
+                                    [value]="'Prepaid'"></app-display-data>
+                                <app-display-data *ngIf="insurance.paymentType === '1'" label="Insurance Payment"
+                                    [value]="'On Loan'"></app-display-data>
+                            </div>
+                        </tab>
+                    </tabset>
+                    <div *ngIf="data.coverMundur" class="row mb-3 row-gap-2">
+                        <app-display-data label="Periode Cover Mundur"
+                            [value]="data.detailCoverMundur?.periodeStart + ' - ' + data.detailCoverMundur?.periodeEnd"></app-display-data>
+                    </div>
+                </ng-container>
+
+                <span class="fs-14 text-bcaf-blue"><strong>Credit Protection</strong></span>
+                <hr class="mb-3 mt-1">
+                <div>
+                    <div class="row mb-3 row-gap-2">
+                        <app-display-data label="Pilih Perusahaan"
+                            [value]="data.perusahaanAsuransiJiwa"></app-display-data>
+                        <app-display-data label="Branch" [value]="data.cabangPerusahaanAsuransiJiwa"></app-display-data>
+                    </div>
+                    <div class="div-row-2">
+                        <div class="my-1 column">
+                            <app-document-preview [imgSrc]="null" [sizeClass]="'half'"
+                                [previewOnly]="true"></app-document-preview>
+                            <div class="text-muted fs-12 font-weight-bold is-required">File CP</div>
+                        </div>
+                    </div>
+                </div>
+
+                <span class="fs-14 text-bcaf-blue"><strong>Asuransi Lainnya</strong></span>
+                <hr class="mb-3 mt-1">
+                <div class="d-flex flex-column">
+                    <div *ngFor="let os of data.otherInsurances" class="d-flex flex-column">
+                        <div class="text-bcaf-blue  font-weight-bold">{{ os.code }}</div>
+                        <div class="row row-gap-2">
+                            <app-display-data label="Perusahaan" [value]="os.company"></app-display-data>
+                            <app-display-data label="Jenis Pertanggungan" [value]="os.pertanggungan"></app-display-data>
+                            <app-display-data label="Tenor" [value]="os.tenor"></app-display-data>
+                            <app-display-data *ngIf="os.paymentType === '0'" label="Other Ins. Payment"
+                                value="Prepaid"></app-display-data>
+                            <app-display-data *ngIf="os.paymentType === '1'" label="Other Ins. Payment"
+                                value="On Loan"></app-display-data>
+                        </div>
+                        <div class="div-row-2">
+                            <div class="my-1 column">
+                                <app-document-preview [imgSrc]="null" [sizeClass]="'half'"
+                                    [previewOnly]="true"></app-document-preview>
+                                <div class="text-muted fs-12 font-weight-bold">File {{ os.code }}</div>
+                            </div>
+                        </div>
+                        <hr class="mb-3 mt-1">
+                    </div>
+                </div>
+
+                <span class="fs-14 text-bcaf-blue"><strong>Biaya Lainnya</strong></span>
+                <hr class="mb-3 mt-1">
+                <ng-container>
+                    <div *ngFor="let os of data.otherFees; let osi = index" class="mb-2">
+                        <div class="fs-14 font-weight-bold">Biaya Lainnya {{ osi + 1 }}</div>
+                        <div class="row row-gap-2">
+                            <app-display-data prefix="Rp." label="Nominal Biaya" [value]="os.amount | number"
+                                className="col-4"></app-display-data>
+                            <app-display-data *ngIf="os.paymentType === '0'" label="Other Fee Payment"
+                                value="Prepaid"></app-display-data>
+                            <app-display-data *ngIf="os.paymentType === '1'" label="Other Fee Payment"
+                                value="On Loan"></app-display-data>
+                        </div>
+                    </div>
+                </ng-container>
+
+                <div class="mt-2 calculation-result">
+                    <span class="fs-14 text-bcaf-blue"><strong>Hasil Simulasi</strong></span>
+                    <hr class="mb-3 mt-1">
+                    <div class="d-grid grid-tc-3">
+                        <app-display-data prefix="Rp." className="p-1" label="Car insurance"
+                            [value]="data.calculationResult?.PremiAsuransi | number"></app-display-data>
+                        <app-display-data prefix="Rp." className="p-1" label="Car insurance Fee"
+                            [value]="data.calculationResult?.AdminInsCar | number"></app-display-data>
+                    </div>
+                    <div class="d-grid grid-tc-3">
+                        <app-display-data prefix="Rp." className="p-1" label="Life insurance"
+                            [value]="data.calculationResult?.JumlahAsuransiJiwa | number"></app-display-data>
+                        <app-display-data prefix="Rp." className="p-1" label="Life insurance Fee"
+                            [value]="data.calculationResult?.AdminInsLife | number"></app-display-data>
+                        <app-display-data prefix="Rp." className="p-1" label="Other insurance"
+                            [value]="data.calculationResult?.TotalInsuranceOther | number"></app-display-data>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="d-grid grid-tc-3">
+                        <app-display-data prefix="Rp." label="Principal"
+                            [value]="data.calculationResult?.JumlahPokokPinjaman | number"
+                            className="p-1"></app-display-data>
+                        <app-display-data prefix="Rp." label="Total Interest"
+                            [value]="data.calculationResult?.TotalInterest | number" className="p-1"></app-display-data>
+                        <app-display-data prefix="Rp." label="Total A/R"
+                            [value]="data.calculationResult?.JumlahHutang | number" className="p-1"></app-display-data>
+                    </div>
+                    <div class="d-grid grid-tc-3">
+                        <app-display-data prefix="Rp." label="Rounded installment"
+                            [value]="data.calculationResult?.RoundedInstallment | number"
+                            className="p-1"></app-display-data>
+                        <app-display-data prefix="Rp." label="Installment"
+                            [value]="data.calculationResult?.AngsuranPerbulan | number" className="p-1"></app-display-data>
+                        <app-display-data prefix="Rp." label="Installment 2"
+                            [value]="data.calculationResult?.AngsuranPerbulan2 | number" className="p-1"></app-display-data>
+                    </div>
+                    <div class="d-grid grid-tc-3">
+                        <app-display-data prefix="Rp." label="First payment"
+                            [value]="data.calculationResult?.FirstPayment | number" className="p-1"></app-display-data>
+                        <app-display-data prefix="Rp." label="Biaya proses"
+                            [value]="data.calculationResult?.BiayaProses | number" className="p-1"></app-display-data>
+                    </div>
+                    <div class="div-row-3 justify-content-start gap-1 pb-1">
+                        <app-display-data prefix="Rp." label="O/S PH Sistem" [value]="data.osphSistem | number"
+                            className="p-1"></app-display-data>
+                        <app-display-data prefix="Rp." label="O/S PH Manual" [value]="data.osphManual | number"
+                            className="p-1"></app-display-data>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,44 @@
+.matching-view-kendaraan {
+    padding: 10px;
+    padding-bottom: 3px !important;
+    column-gap: 10px;
+    background-color: rgb(240, 240, 240);
+    border-radius: 10px;
+    border: solid 2px rgb(234, 234, 234);
+
+    ::ng-deep.card-status {
+        min-width: 240px;
+    }
+
+    ::ng-deep.card-status .status-text {
+        font-size: 12px;
+        padding: 10px;
+        font-weight: 600;
+        text-wrap: nowrap;
+    }
+
+    ::ng-deep.card-status .status-text>div:first-child {
+        text-transform: uppercase;
+    }
+}
+
+.rating-badge {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    color: #333;
+    padding: 3px;
+    margin-left: 4px;
+
+    img {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+.showroom-view {
+    background-color: rgb(245, 245, 245);
+    padding: 10px;
+    border-radius: 10px;
+    border: solid 2px rgb(234, 234, 234);
+}

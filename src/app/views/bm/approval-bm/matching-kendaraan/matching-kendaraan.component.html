@@ -1,0 +1,40 @@
+<div class="matching-kendaraan-container">
+    <!-- Konsumen-Info -->
+    <app-konsumen-info></app-konsumen-info>
+    <!-- Matchning-kendaraan -->
+    <div class="card custom-card mt-3">
+        <div class="card-body">
+            <div class="d-flex justify-content-between text-bcaf-blue fs-14 mb-2 mt-4">
+                <strong>Matching Kendaraan</strong>
+            </div>
+            <hr class="mb-3 mt-0">
+            <app-prescreening-watchlist-kendaraan></app-prescreening-watchlist-kendaraan>
+            <app-prescreening-asset-registry></app-prescreening-asset-registry>
+            <app-prescreening-m-survey-kendaraan [appId]="appId"></app-prescreening-m-survey-kendaraan>
+            <app-prescreening-sigma-approva></app-prescreening-sigma-approva>
+            <app-prescreening-sigma-financore></app-prescreening-sigma-financore>
+        </div>
+    </div>
+    <!-- Showroom -->
+    <app-showroom></app-showroom>
+    <div class="row my-3">
+        <!-- Reject -->
+        <div class="col-6 pr-2">
+            <button class="btn-bcaf btn-bcaf-danger-outline w-100 mt-2 mb-2">
+                Reject
+            </button>
+        </div>
+        <!-- AWC -->
+        <div class="col-6 pl-2">
+            <button class="btn-bcaf btn-bcaf-outline w-100 mt-2 mb-2">
+                AWC
+            </button>
+        </div>
+        <!-- Approve / Lanjutkan -->
+        <div class="col-12">
+            <button class="btn-bcaf btn-bcaf-primary w-100 mt-2 mb-2">
+                Approve
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,15 @@
+<section id="zona-kodepos" class="border-0">
+    <div class="card-status mb-2">
+        <div class="status-text">
+            <div>Kode Pos</div>
+            <div *ngIf="zone" class="fs-10 font-weight-bold {{ config[zone].class }}">
+                <ng-container *ngIf="zone !== 'GREEN'">Alamat berada di {{ config[zone].text }}</ng-container>
+                <ng-container *ngIf="zone === 'GREEN'">Clean</ng-container>
+            </div>
+            <div *ngIf="!zone" class="fs-10 font-weight-bold text-danger">Zona Kode Pos tidak terdaftar</div>
+        </div>
+        <div *ngIf="!zone" class="status-loading"></div>
+        <div *ngIf="zone === 'GREEN'" class="status-success"></div>
+        <div *ngIf="['YELLOW','RED'].includes(zone)" class="status-warning-orange"></div>
+    </div>
+</section>

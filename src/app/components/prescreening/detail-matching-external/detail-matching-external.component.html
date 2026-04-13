@@ -1,0 +1,32 @@
+<div class="modal-overlay">
+    <div class="modal-container">
+        <!-- Header -->
+        <div class="modal-header d-flex justify-content-between align-items-center">
+            <h5 class="modal-title text-center">Matching External</h5>
+            <button type="button" class="btn-close" (click)="close()">
+                <img src="assets/icons/close-btn.svg" alt="close" />
+            </button>
+        </div>
+        <!-- Body -->
+        <div class="modal-body">
+            <!-- Data Konsumen -->
+            <div class="section mb-4">
+                <h6 class="section-title">
+                    Data Konsumen <span class="fw-bold fs-16">Achmad Fandhy Akhbar</span>
+                </h6>
+                <app-custom-table tableKey="konsumen" [tableData]="konsumenList" [tableConfigs]="tableConfigsKonsumen"
+                    [isLoading]="false" headerColor="gray" rowColor="gray">
+                </app-custom-table>
+            </div>
+            <!-- Data Pasangan -->
+            <div class="section">
+                <h6 class="section-title">
+                    Data Pasangan <span class="fw-bold text-bcaf-blue fs-16">Nike Zef</span>
+                </h6>
+                <app-custom-table tableKey="pasangan" [tableData]="pasanganList" [tableConfigs]="tableConfigsPasangan"
+                    [isLoading]="false" headerColor="gray" rowColor="gray">
+                </app-custom-table>
+            </div>
+        </div>
+    </div>
+</div>

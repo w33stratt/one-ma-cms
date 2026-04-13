@@ -1,0 +1,24 @@
+<div class="modal-body">
+    <div class="mb-2 upload-title"> {{ title }} </div>
+    <p class="upload-desc mb-4">
+        1x upload max 2Mb
+        format: .tiff .jpeg .pdf
+    </p>
+
+    <div class="d-flex justify-content-between">
+        <button class="capture-option btn-image" (click)="setAction('camera')">
+            <img src="../assets/icons/add-photo.svg" alt="" srcset="">
+            <span class="mt-1">Ambil Foto</span>
+        </button>
+        <div class="capture-option">
+            <img src="../assets/icons/upload-photo.svg" alt="" srcset="">
+            <input class="hidden-upload" type="file" name="" id="" accept=".jpg, .jpeg, .png, .pdf"
+                (change)="handleFileUpload($event)" [multiple]="multiple ? 'multiple' : ''">
+            <span class="mt-1">Upload File</span>
+        </div>
+    </div>
+
+    <div class="mt-3 mb-2">
+        <a href="javascript:void(0)" class="cancel-upload" (click)="hideModal()">Kembali</a>
+    </div>
+</div>

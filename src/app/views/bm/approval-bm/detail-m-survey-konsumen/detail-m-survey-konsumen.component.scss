@@ -1,0 +1,8 @@
+.row {
+    display: flex;
+    flex-wrap: wrap;
+
+    >.col-md-3:nth-child(4n) {
+        border-right: none;
+    }
+}

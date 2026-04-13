@@ -1,0 +1,164 @@
+.document-preview {
+    width: 100%;
+    min-width: 94px;
+    height: 195px;
+    background: #ffffff;
+    border: 1px dashed #e5e5e5;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+
+    .app-img-loading {
+        width: 100%;
+        height: 100%;
+    }
+
+    .pdf-viewer-container>* {
+        display: block;
+        height: 375px;
+    }
+
+    .img-placeholder {
+        width: 60px;
+    }
+
+    &.half {
+        height: 94px;
+
+        .img-placeholder {
+            transform: scale(0.5);
+        }
+    }
+
+    &.square-small {
+        width: 94px;
+        height: 94px;
+
+        .img-placeholder {
+            transform: scale(0.5);
+        }
+    }
+
+    &.large {
+        height: 400px;
+
+        .doc-img-container {
+            min-width: 400px;
+        }
+    }
+
+    &.is-invalid {
+        border: 1px solid #dc3545;
+    }
+
+    .doc-action-button {
+        width: 24px;
+        height: 24px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 4px rgb(0 0 0 / 25%);
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .doc-rotate-button {
+        width: 24px;
+        height: 24px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 4px rgb(0 0 0 / 25%);
+        position: absolute;
+        top: 5px;
+        right: 35px;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .doc-zoom-in-button {
+        width: 24px;
+        height: 24px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 4px rgb(0 0 0 / 25%);
+        position: absolute;
+        top: 7px;
+        right: 65px;
+        overflow: hidden;
+        z-index: 1;
+
+        img {
+            width: 100%;
+        }
+    }
+
+    .doc-zoom-out-button {
+        width: 24px;
+        height: 24px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 4px rgb(0 0 0 / 25%);
+        position: absolute;
+        top: 7px;
+        right: 95px;
+        overflow: hidden;
+        z-index: 1;
+
+        img {
+            width: 100%;
+        }
+    }
+
+    .doc-img-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+
+        .image-container {
+            height: 100%;
+            overflow: auto;
+        }
+    }
+
+    .doc-image {
+        width: auto;
+        height: 100%;
+    }
+
+    .loading-upload,
+    .loading-icr {
+        height: 100%;
+        width: 100%;
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: white;
+        opacity: 0.8;
+        color: #005baa;
+        font-weight: 700;
+
+        span {
+            margin-top: 5px;
+            font-size: 10px;
+            font-family: 'Open Sans Regular', sans-serif;
+            text-align: center;
+            line-height: 12px;
+        }
+    }
+
+    .loading-upload img {
+        max-width: 40px;
+    }
+
+    .loading-icr img {
+        max-width: 50px;
+    }
+}
+
+.document-preview-pdf-qa {
+    overflow: auto !important;
+}

@@ -1,0 +1,213 @@
+<div class="mobile-container with-title-search-header">
+    <div class="fixed-top-container">
+        <title-header [menu]="{ title: 'Detail M Survey Konsumen', link: backLink }"></title-header>
+    </div>
+    <div class="card-body">
+        <div class="fw-bold fs-16 text-bcaf-blue">Status Form Survey</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb row-gap-2">
+            <app-display-data className="col-6" label="Nama Sesuai KTP" [value]="sfSurvey.mid"></app-display-data>
+            <app-display-data className="col-6" label="Nama Tanpa Gelar" [value]="sfSurvey.komentar"></app-display-data>
+            <app-display-data className="col-6" label="NIK" [value]="sfSurvey.statusApproval"></app-display-data>
+            <app-display-data className="col-6" label="NPWP" [value]="sfSurvey.namaCMO"></app-display-data>
+        </div>
+        <div class="fw-bold fs-16 text-bcaf-blue mt-4">Data Konsumen</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb row-gap-2">
+            <app-display-data className="col-6" label="NIK" [value]="dataKonsumen.nik"></app-display-data>
+            <app-display-data className="col-6" label="Nama Konsumen"
+                [value]="dataKonsumen.namaKonsuen"></app-display-data>
+            <app-display-data className="col-6" label="Tempat Tanggal Lahir"
+                [value]="dataKonsumen.ttl"></app-display-data>
+            <app-display-data className="col-6" label="No Telp" [value]="dataKonsumen.notlp"></app-display-data>
+            <app-display-data className="col-6" label="Nama Pasangan"
+                [value]="dataKonsumen.namaPasangan"></app-display-data>
+            <app-display-data className="col-6" label="Nama Ibu Kandung"
+                [value]="dataKonsumen.namaibu"></app-display-data>
+            <app-display-data className="col-12" label="Jumlah Tanggungan"
+                [value]="dataKonsumen.jumlahTanggungan"></app-display-data>
+            <app-display-data className="col-12" label="Alamat Rumah"
+                [value]="dataKonsumen.alamataRumah"></app-display-data>
+        </div>
+        <div class="fw-bold fs-16 text-bcaf-blue mt-4">Data Usaha</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb row-gap-2">
+            <app-display-data className="col-12" label="Nama Usaha" [value]="dataUsaha.namaUsaha"></app-display-data>
+            <app-display-data className="col-12" label="Alamat Usaha"
+                [value]="dataUsaha.alamatUsaha"></app-display-data>
+        </div>
+        <div class="fw-bold fs-16 text-bcaf-blue mt-4">Data Kendaraan</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb row-gap-2">
+            <app-display-data className="col-6" label="Merk/Type" [value]="dataKendaraan.merk"></app-display-data>
+            <app-display-data className="col-6" label="Dealer/Showroom"
+                [value]="dataKendaraan.dealer"></app-display-data>
+        </div>
+        <div class="fw-bold fs-16 text-bcaf-blue mt-4">Informasi Konsumen</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb row-gap-2">
+            <app-display-data className="col-6" label="Apakah No. telp rumah/HP tersambung saat dihubungi"
+                [value]="informasiKonsumen.konfirmasiData"></app-display-data>
+            <app-display-data className="col-6" label="Tujuan Penggunaan Kredit"
+                [value]="informasiKonsumen.tujuanPenggunaan"></app-display-data>
+        </div>
+        <div class="fw-bold fs-16 text-bcaf-blue mt-4">Deskripsi Kendaraan</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb row-gap-2">
+            <app-display-data className="col-6" label="Mengetahui plat no. kendaraannya"
+                [value]="deskripsiKendaraan.mengetahuiPlat"></app-display-data>
+            <app-display-data className="col-6" label="Mengetahui merk dan type kendaraannya"
+                [value]="deskripsiKendaraan.mengetahuiMerk"></app-display-data>
+            <app-display-data className="col-6" label="Mengetahui warna kendaraannya"
+                [value]="deskripsiKendaraan.mengetahuiWarna"></app-display-data>
+            <app-display-data className="col-6" label="Mengetahui tahun kendaraannya"
+                [value]="deskripsiKendaraan.mengetahuiTahun"></app-display-data>
+            <app-display-data className="col-12" label="Tanggapan saat dilakukan survey"
+                [value]="deskripsiKendaraan.tanggapanSurvei"></app-display-data>
+        </div>
+        <div class="fw-bold fs-16 text-bcaf-blue mt-4">Angsuran Lain</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb row-gap-2">
+            <app-display-data className="col-6" label="Total penghasilan perbulan"
+                [value]="angsuranLain.totalPenghasilan"></app-display-data>
+            <app-display-data className="col-6" label="Ada angsuran lain"
+                [value]="angsuranLain.angsuranLain"></app-display-data>
+            <app-display-data className="col-6" label="Jenis kredit"
+                [value]="angsuranLain.jenisKredit"></app-display-data>
+            <app-display-data className="col-6" label="Total Angsuran Perbulan"
+                [value]="angsuranLain.totalAngsuran"></app-display-data>
+        </div>
+        <div class="fw-bold fs-16 text-bcaf-blue mt-4">Data Foto Konsumen</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb-3 row-gap-2">
+            <!-- KTP -->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.KTP && !doc.KTP.isDeleted" [imgSrc]="doc.KTP.file"
+                    sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.KTP.isDeleted" sizeClass="full" id="ktp">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.KTP"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">KTP</div>
+            </div>
+            <!-- Selfie KTP -->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.selefieKTP && !doc.selefieKTP.isDeleted"
+                    [imgSrc]="doc.selefieKTP.file" sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.selefieKTP.isDeleted" sizeClass="full" id="selefieKTP">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.selefieKTP"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">Selfie KTP</div>
+            </div>
+        </div>
+        <div class="fw-bold fs-16 text-bcaf-blue mt-4">Data Survey</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb row-gap-2">
+            <app-display-data className="col-6" label="Kondisi jalanan masuk depan konsumen"
+                [value]="angsuranLain.totalPenghasilan"></app-display-data>
+            <app-display-data className="col-6" label="Lingkungan rumah calon konsumen"
+                [value]="angsuranLain.angsuranLain"></app-display-data>
+            <app-display-data className="col-6" label="Bentuk fisik rumah calon konsumen"
+                [value]="angsuranLain.jenisKredit"></app-display-data>
+            <app-display-data className="col-6" label="Kondisi fisik rumah calon konsumen"
+                [value]="angsuranLain.totalAngsuran"></app-display-data>
+            <app-display-data className="col-6" label="Kondisi perabot dalam rumah"
+                [value]="angsuranLain.totalAngsuran"></app-display-data>
+            <app-display-data className="col-6" label="Tipe rumah"
+                [value]="angsuranLain.totalAngsuran"></app-display-data>
+            <app-display-data className="col-6" label="Daya listrik rumah"
+                [value]="angsuranLain.totalAngsuran"></app-display-data>
+            <app-display-data className="col-6" label="lokasi parkir mobil"
+                [value]="angsuranLain.totalAngsuran"></app-display-data>
+        </div>
+        <div class="fw-bold fs-16 text-bcaf-blue mt-4">Data Narasumber 1</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb row-gap-2">
+            <app-display-data className="col-6" label="Nama Narasumber"
+                [value]="dataNarsum1.namaNarsum"></app-display-data>
+            <app-display-data className="col-6" label="Pihak yang di verifikasi"
+                [value]="dataNarsum1.pihakVerif"></app-display-data>
+            <app-display-data className="col-6" label="Lama konsumen tinggal daerah tersebut"
+                [value]="dataNarsum1.lamaKonsumen"></app-display-data>
+            <app-display-data className="col-6" label="Pekerjaan calon konsumen"
+                [value]="dataNarsum1.pekerjaanCalon"></app-display-data>
+            <app-display-data className="col-6" label="Pekerjaan pasangan"
+                [value]="dataNarsum1.pekerjaanPasangan"></app-display-data>
+            <app-display-data className="col-6" label="Kepemilikan mobil lain"
+                [value]="dataNarsum1.kepemilikanMobil"></app-display-data>
+            <app-display-data className="col-6" label="karakter konsumen"
+                [value]="dataNarsum1.karakterKonsumen"></app-display-data>
+            <app-display-data className="col-6" label="Status Rumah"
+                [value]="dataNarsum1.statusRumah"></app-display-data>
+            <app-display-data className="col-6" label="Harga Tanah" [value]="dataNarsum1.hargaTanah"></app-display-data>
+        </div>
+        <div class="fw-bold fs-16 text-bcaf-blue mt-4">Data Narasumber 2</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb row-gap-2">
+            <app-display-data className="col-6" label="Nama Narasumber"
+                [value]="dataNarsum1.namaNarsum"></app-display-data>
+            <app-display-data className="col-6" label="Pihak yang di verifikasi"
+                [value]="dataNarsum1.pihakVerif"></app-display-data>
+            <app-display-data className="col-6" label="Lama konsumen tinggal daerah tersebut"
+                [value]="dataNarsum1.lamaKonsumen"></app-display-data>
+            <app-display-data className="col-6" label="Pekerjaan calon konsumen"
+                [value]="dataNarsum1.pekerjaanCalon"></app-display-data>
+            <app-display-data className="col-6" label="Pekerjaan pasangan"
+                [value]="dataNarsum1.pekerjaanPasangan"></app-display-data>
+            <app-display-data className="col-6" label="Kepemilikan mobil lain"
+                [value]="dataNarsum1.kepemilikanMobil"></app-display-data>
+            <app-display-data className="col-6" label="karakter konsumen"
+                [value]="dataNarsum1.karakterKonsumen"></app-display-data>
+            <app-display-data className="col-6" label="Status Rumah"
+                [value]="dataNarsum1.statusRumah"></app-display-data>
+            <app-display-data className="col-6" label="Harga Tanah" [value]="dataNarsum1.hargaTanah"></app-display-data>
+        </div>
+        <div class="fw-bold fs-16 text-bcaf-blue mt-4">Data Foto Rumah</div>
+        <hr class="mb-3 mt-1">
+        <div class="row mb-3 row-gap-2">
+            <!-- Rumah 1 -->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.rumah1 && !doc.rumah1.isDeleted" [imgSrc]="doc.rumah1.file"
+                    sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.rumah1.isDeleted" sizeClass="full" id="rumah1">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.rumah1"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">Rumah 1</div>
+            </div>
+            <!-- Rumah 2 -->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.rumah2 && !doc.rumah2.isDeleted" [imgSrc]="doc.rumah2.file"
+                    sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.rumah2.isDeleted" sizeClass="full" id="rumah2">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.rumah2"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">Rumah 2</div>
+            </div>
+            <!-- Jalan Rumah 1 -->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.jalanRumah1 && !doc.jalanRumah1.isDeleted"
+                    [imgSrc]="doc.jalanRumah1.file" sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.jalanRumah1.isDeleted" sizeClass="full" id="jalanRumah1">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.jalanRumah1"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">Jalan Rumah 1</div>
+            </div>
+            <!-- Jalan Rumah 2 -->
+            <div class="col-6 mb-2">
+                <app-document-preview *ngIf="!loadingDoc.jalanRumah2 && !doc.jalanRumah2.isDeleted"
+                    [imgSrc]="doc.jalanRumah2.file" sizeClass="full" [previewOnly]="true">
+                </app-document-preview>
+                <app-document-deleted *ngIf="doc.jalanRumah2.isDeleted" sizeClass="full" id="jalanRumah2">
+                </app-document-deleted>
+                <app-img-loading *ngIf="loadingDoc.jalanRumah2"></app-img-loading>
+                <div class="text-draft fw-600 fs-12 mt-1 text-center">Jalan Rumah 2</div>
+            </div>
+            <app-display-data className="col-6" label="Approval" [value]="dataFotoRumah.approval"></app-display-data>
+            <app-display-data className="col-6" label="Komentar" [value]="dataFotoRumah.komentar"></app-display-data>
+        </div>
+    </div>
+</div>

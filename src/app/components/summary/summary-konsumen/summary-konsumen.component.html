@@ -1,0 +1,366 @@
+<section class="border-0" id="summary-konsumen" *ngIf="!isLoading">
+    <div class="card box-shadow p-0 mb-2">
+        <div class="card-body p-3">
+            <div class="text-bcaf-blue font-weight-bold fs-14">Data Konsumen</div>
+            <hr class="mb-3 mt-1">
+            <div class="row flex-wrap">
+                <div class="my-1 col-4">
+                    <app-document-preview *ngIf="!loadingDoc" [imgSrc]="null" sizeClass="half"
+                        [previewOnly]="true"></app-document-preview>
+                    <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                    <div class="text-draft fw-600 fs-12">KTP Konsumen</div>
+                </div>
+                <div class="my-1 col-4">
+                    <ng-container *ngIf="!loadingDoc">
+                        <app-document-preview [imgSrc]="null" sizeClass="half"
+                            [previewOnly]="true"></app-document-preview>
+                    </ng-container>
+                    <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                    <div class="text-draft fw-600 fs-12">NPWP</div>
+                </div>
+                <div class="my-1 col-4">
+                    <ng-container *ngIf="!loadingDoc">
+                        <app-document-preview [imgSrc]="null" sizeClass="half"
+                            [previewOnly]="true"></app-document-preview>
+                    </ng-container>
+                    <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                    <div class="text-draft fw-600 fs-12">Selfie</div>
+                    <div *ngIf="data.dataVerification === true" class="text-success fs-12 align-items-center fw-600">
+                        <img class="mr-1 shadow rounded-circle" src="assets/icons/status-success.svg" alt=""
+                            srcset="" />Clean
+                    </div>
+                    <div *ngIf="data.dataVerification === false" class="text-danger fs-12 align-items-center fw-600">
+                        <img class="mr-1 shadow rounded-circle" src="assets/icons/status-failed.svg" alt=""
+                            srcset="" />Tidak
+                        Sesuai
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3 mt-3 row-gap-2">
+                <app-display-data label="Nama Sesuai KTP" [value]="data.konsumen.nama"></app-display-data>
+                <app-display-data label="Nama Tanpa Gelar" [value]="data.konsumen.namaTanpaGelar"></app-display-data>
+                <app-display-data label="NIK" [value]="data.konsumen.nomorIdentitas"></app-display-data>
+                <app-display-data label="NPWP" [value]="data.konsumen.npwpNomor"></app-display-data>
+                <app-display-data *ngIf="!data.konsumen.tempatLahirLuarNegeri" label="Tempat Lahir" [value]="data.konsumen.tempatLahir"></app-display-data>
+                <app-display-data label="Sandi Lahir" [value]="data.konsumen.sandiLahirDesc"></app-display-data>
+                <ng-container *ngIf="data.konsumen.tempatLahirLuarNegeri">
+                    <app-display-data label="Negara Lahir" [value]="data.konsumen.negaraLahir"></app-display-data>
+                    <app-display-data label="Kota Lahir" [value]="data.konsumen.tempatLahir"></app-display-data>
+                </ng-container>
+                <app-display-data label="Tanggal Lahir" [value]="data.konsumen.tanggalLahir"></app-display-data>
+                <app-display-data label="Jenis Kelamin" [value]="data.konsumen.jenisKelamin"></app-display-data>
+                <app-display-data label="Status Pernikahan" [value]="data.konsumen.statusPernikahan"></app-display-data>
+                <app-display-data className="col-12" label="Alamat" [value]="data.konsumen.alamat"></app-display-data>
+                <app-display-data label="Kepemikikan NPWP" [value]="data.konsumen.npwpMilik"></app-display-data>
+                <app-display-data label="Kode Pos" [value]="data.konsumen.kodePos"></app-display-data>
+                <app-display-data label="Sandi Dati" [value]="data.konsumen.sandiDatiDesc"></app-display-data>
+                <app-display-data label="Provinsi" [value]="data.konsumen.provinsi"></app-display-data>
+                <app-display-data label="Kota/Kabupaten" [value]="data.konsumen.kabupaten"></app-display-data>
+                <app-display-data label="Kecamatan" [value]="data.konsumen.kecamatan"></app-display-data>
+                <app-display-data label="Kelurahan" [value]="data.konsumen.kelurahan"></app-display-data>
+                <app-display-data label="Agama" [value]="data.konsumen.agamaName"></app-display-data>
+                <app-display-data label="No. Telepon" [value]="data.konsumen?.extension +' '+ data.konsumen?.noHp"></app-display-data>
+                <app-display-data label="Email" [value]="data.konsumen.email"></app-display-data>
+            </div>
+
+            <div id="pasangan" class="mb-2" *ngIf="data.havePasangan">
+                <div class="text-bcaf-blue font-weight-bold fs-14">Data Pasangan</div>
+                <hr class="mb-3 mt-1">
+                <div class="row mb-3">
+                    <app-display-data label="Jenis Identitas Pasangan"
+                        [value]="data.pasangan.identityType"></app-display-data>
+                </div>
+                <div class="row flex-wrap mb-3">
+                    <div class="my-1 col-6">
+                        <app-document-preview [imgSrc]="null" sizeClass="half"
+                            [previewOnly]="true"></app-document-preview>
+                        <div class="text-draft fw-600 fs-12">{{data.pasangan.identityType}} Pasangan</div>
+                    </div>
+                    <div class="my-1 col-6">
+                        <ng-container *ngIf="!loadingDoc">
+                            <app-document-preview [imgSrc]="null" sizeClass="half"
+                                [previewOnly]="true"></app-document-preview>
+                        </ng-container>
+                        <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                        <div class="text-draft fw-600 fs-12">Selfie</div>
+                        <div *ngIf="data.dataVerification === true"
+                            class="text-success fs-12 align-items-center fw-600">
+                            <img class="mr-1 shadow rounded-circle" src="assets/icons/status-success.svg" alt=""
+                                srcset="" />Clean
+                        </div>
+                        <div *ngIf="data.dataVerification === false"
+                            class="text-danger fs-12 align-items-center fw-600">
+                            <img class="mr-1 shadow rounded-circle" src="assets/icons/status-failed.svg" alt=""
+                                srcset="" />Tidak
+                            Sesuai
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3 row-gap-2">
+                    <app-display-data label="Nama Sesuai KTP" [value]="data.pasangan.nama"></app-display-data>
+                    <app-display-data label="Nama Tanpa Gelar"
+                        [value]="data.pasangan.namaTanpaGelar"></app-display-data>
+                    <app-display-data label="No Identitas" [value]="data.pasangan.nomorIdentitas"></app-display-data>
+                    <app-display-data label="Negara Lahir" *ngIf="data.pasangan.tempatLahirLuarNegeri"
+                        [value]="data.pasangan.negaraLahir"></app-display-data>
+                    <app-display-data label="Kota Lahir" *ngIf="data.pasangan.tempatLahirLuarNegeri"
+                        [value]="data.pasangan.tempatLahir"></app-display-data>
+                    <app-display-data label="Tempat Lahir" *ngIf="!data.pasangan.tempatLahirLuarNegeri"
+                        [value]="data.pasangan.tempatLahir"></app-display-data>
+                    <app-display-data label="Tanggal Lahir" [value]="data.pasangan.tanggalLahir"></app-display-data>
+                    <app-display-data label="Jenis Kelamin" [value]="data.pasangan.jenisKelamin"></app-display-data>
+                    <app-display-data className="col-12" label="Alamat"
+                        [value]="data.pasangan.alamat"></app-display-data>
+                    <app-display-data label="Kode Pos" [value]="data.pasangan.kodePos"></app-display-data>
+                    <app-display-data label="Provinsi" [value]="data.pasangan.provinsi"></app-display-data>
+                    <app-display-data label="Kota/Kabupaten" [value]="data.pasangan.kabupaten"></app-display-data>
+                    <app-display-data label="Kecamatan" [value]="data.pasangan.kecamatan"></app-display-data>
+                    <app-display-data label="Kelurahan" [value]="data.pasangan.kelurahan"></app-display-data>
+                    <app-display-data label="Agama" [value]="data.pasangan.agamaName"></app-display-data>
+                    <app-display-data label="No. Telepon"
+                        [value]="data.pasangan?.extension + data.pasangan?.noHp"></app-display-data>
+                    <app-display-data label="Email" [value]="data.pasangan.email"></app-display-data>
+                </div>
+            </div>
+
+            <div id="pengajuanPemohonTunggal" class="mb-2">
+                <div class="text-bcaf-blue font-weight-bold mb-2 fs-14">Pengajuan Pemohon Tunggal</div>
+                <hr class="mb-3 mt-1">
+                <div class="row flex-wrap mb-3">
+                    <div class="col-6">
+                        <app-display-data label="Pengajuan pemohon tunggal / pisah harta"
+                            [value]="data.pengajuanPemohonTunggal" className="my-1 column">
+                        </app-display-data>
+                    </div>
+
+                    <ng-container>
+                        <div class="my-1 col-6">
+                            <app-document-preview [imgSrc]="null" sizeClass="half"
+                                [previewOnly]="true"></app-document-preview>
+                            <div class="text-draft fw-600 fs-12">Akta Pisah Harta</div>
+                        </div>
+                    </ng-container>
+                    <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                </div>
+            </div>
+
+            <div id="InputLoanData" class="mb-2">
+                <div class="text-bcaf-blue font-weight-bold mb-2 fs-14">Input Loan Data</div>
+                <hr class="mb-3 mt-1">
+                <div class="row flex-wrap mb-3">
+                    <div class="col-3">
+                        <app-display-data label="Dp%" [value]="data.dpPercent"></app-display-data>
+                    </div>
+                    <div class="col-4">
+                        <app-display-data label="Purpose" [value]="data.purpose"></app-display-data>
+                    </div>
+                    <div class="col-5">
+                        <app-display-data label="LoanType" [value]="data.loanType"></app-display-data>
+                    </div>
+                </div>
+            </div>
+
+            <div id="PekerjaanKonsumen" class="mb-2">
+                <div class="text-bcaf-blue font-weight-bold mb-2 fs-14">Pekerjaan Konsumen</div>
+                <hr class="mb-3 mt-1">
+                <div class="div-row-2 mb-3">
+                    <ng-container *ngIf="!loadingDoc">
+                        <div class="my-1 column">
+                            <app-document-preview [imgSrc]="null" sizeClass="half"
+                                [previewOnly]="true"></app-document-preview>
+                            <div class="text-draft fw-600 fs-12">{{ data.konsumen.pekerjaan.tipeDokumen }}</div>
+                        </div>
+                    </ng-container>
+                    <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                </div>
+                <div class="row mb-3 row-gap-2">
+                    <app-display-data label="Pekerjaan"
+                        [value]="data.konsumen.pekerjaan.namaPekerjaan"></app-display-data>
+                    <app-display-data label="UMKM"
+                        [value]="data.konsumen.pekerjaan.umkm !== null && data.konsumen.pekerjaan.umkm !== undefined ? (data.konsumen.pekerjaan.umkm ? 'Ya' : 'Tidak') : '-'"></app-display-data>
+                    <app-display-data label="Lama Bekerja"
+                        [value]="((data.konsumen.pekerjaan.lamaTahunBekerja != null)?data.konsumen.pekerjaan.lamaTahunBekerja+' Tahun':'' )+ ((data.konsumen.pekerjaan.lamaBulanBekerja != null)?', '+data.konsumen.pekerjaan.lamaBulanBekerja+' Bulan':'')"></app-display-data>
+                    <app-display-data label="Kode Ekonomi"
+                        [value]="data.konsumen.pekerjaan.namaEkonomi"></app-display-data>
+                    <ng-container *ngIf="data.konsumen.pekerjaan.haveOfficeAddress">
+                        <app-display-data label="Nama Perusahaan"
+                            [value]="data.konsumen.pekerjaan.namaPerusahaan"></app-display-data>
+                        <app-display-data label="Jabatan Profesi"
+                            [value]="data.konsumen.pekerjaan.jabatanProfesi"></app-display-data>
+                        <app-display-data label="Tahun Perusahaan Didirikan"
+                            [value]="data.konsumen.pekerjaan.tahunPerusahaanDidirikan"></app-display-data>
+                        <app-display-data label="Jenis Usaha"
+                            [value]="data.konsumen.pekerjaan.jenisUsaha"></app-display-data>
+                    </ng-container>
+                    <app-display-data label="Deskripsi Pekerjaan"
+                        [value]="data.konsumen.pekerjaan.deskripsiPekerjaan"></app-display-data>
+                    <app-display-data prefix="Rp." label="Total Penghasilan Perbulan"
+                        [value]="data.konsumen.pekerjaan.totalPenghasilan | number"></app-display-data>
+                    <ng-container *ngIf="data.konsumen.pekerjaan.haveOfficeAddress">
+                        <app-display-data className="col-12" label="Alamat Perusahaan"
+                            [value]="data.konsumen.pekerjaan.alamat"></app-display-data>
+                        <app-display-data label="Kode Pos" [value]="data.konsumen.pekerjaan.kodePos"></app-display-data>
+                        <app-display-data label="Kota/Kabupaten"
+                            [value]="data.konsumen.pekerjaan.kabupaten"></app-display-data>
+                        <app-display-data label="Nomor Telepon"
+                            [value]="data.konsumen.pekerjaan.nomorTelepon"></app-display-data>
+                    </ng-container>
+                </div>
+            </div>
+
+            <div id="pekerjaanPasangan" *ngIf="data.havePasangan" class="mb-2">
+                <div class="text-bcaf-blue font-weight-bold fs-14">Pekerjaan Pasangan</div>
+                <hr class="mb-3 mt-1">
+                <div class="row mb-3 row-gap-2 mt-2">
+                    <app-display-data label="Pekerjaan"
+                        [value]="data.pasangan.pekerjaan.namaPekerjaan"></app-display-data>
+                    <app-display-data label="Lama Bekerja"
+                        [value]="((data.pasangan.pekerjaan.lamaTahunBekerja != null)?data.pasangan.pekerjaan.lamaTahunBekerja+' Tahun':'' )+ ((data.pasangan.pekerjaan.lamaBulanBekerja != null)?', '+data.pasangan.pekerjaan.lamaBulanBekerja+' Bulan':'')"></app-display-data>
+                    <ng-container *ngIf="data.pasangan.pekerjaan.haveOfficeAddress">
+                        <app-display-data label="Nama Perusahaan"
+                            [value]="data.pasangan.pekerjaan.namaPerusahaan"></app-display-data>
+                        <app-display-data label="Jabatan Profesi"
+                            [value]="data.pasangan.pekerjaan.jabatanProfesi"></app-display-data>
+                        <app-display-data label="Tahun Perusahaan Didirikan"
+                            [value]="data.pasangan.pekerjaan.tahunPerusahaanDidirikan"></app-display-data>
+                        <app-display-data label="Jenis Usaha"
+                            [value]="data.pasangan.pekerjaan.jenisUsaha"></app-display-data>
+                    </ng-container>
+
+                    <app-display-data label="Deskripsi Pekerjaan"
+                        [value]="data.pasangan.pekerjaan.deskripsiPekerjaan"></app-display-data>
+
+                    <app-display-data prefix="Rp." label="Total Penghasilan Perbulan"
+                        [value]="data.pasangan.pekerjaan.totalPenghasilan | number"></app-display-data>
+                    <ng-container *ngIf="data.pasangan.pekerjaan.haveOfficeAddress">
+                        <app-display-data label="Alamat Perusahaan" className="col-12"
+                            [value]="data.pasangan.pekerjaan.alamat"></app-display-data>
+                        <app-display-data label="Kode Pos" [value]="data.pasangan.pekerjaan.kodePos"></app-display-data>
+                        <app-display-data label="Kota/Kabupaten"
+                            [value]="data.pasangan.pekerjaan.kabupaten"></app-display-data>
+                        <app-display-data label="Nomor Telepon"
+                            [value]="data.pasangan.pekerjaan.nomorTelepon"></app-display-data>
+                    </ng-container>
+                </div>
+            </div>
+
+            <div id="kartuKeluarga" class="mb-2">
+                <div class="text-bcaf-blue font-weight-bold fs-14">Kartu Keluarga</div>
+                <hr class="mb-3 mt-1">
+                <div class="row flex-wrap mt-2">
+                    <div class="col-6">
+                        <ng-container *ngIf="!loadingDoc">
+                            <div class="my-1 column">
+                                <app-document-preview [imgSrc]="null" sizeClass="half"
+                                    [previewOnly]="true"></app-document-preview>
+                                <div class="text-draft fw-600 fs-12">Kartu Keluarga</div>
+                            </div>
+                        </ng-container>
+                        <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                    </div>
+                    <div class="col-6">
+                        <app-display-data label="Pendidikan Terakhir Konsumen"
+                            [value]="data.konsumen.pendidikan"></app-display-data>
+                    </div>
+                </div>
+            </div>
+
+            <div id="kepemilikanRekeningBank" class="mb-2">
+                <div class="text-bcaf-blue font-weight-bold fs-14">Kepemilikan Rekening Bank</div>
+                <hr class="mb-3 mt-1">
+                <div class="row flex-wrap mb-2">
+                    <div class="col-6">
+                        <ng-container *ngIf="!loadingDoc">
+                            <div class="my-1 column">
+                                <app-document-preview [imgSrc]="null" sizeClass="half"
+                                    [previewOnly]="true"></app-document-preview>
+                                <div class="text-draft fw-600 fs-12">Rek. Bank Konsumen</div>
+                            </div>
+                        </ng-container>
+                        <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                    </div>
+                    <div class="col-6">
+                        <ng-container *ngIf="!loadingDoc">
+                            <div class="my-1 column">
+                                <app-document-preview [imgSrc]="null" sizeClass="half"
+                                    [previewOnly]="true"></app-document-preview>
+                                <div class="text-draft fw-600 fs-12">Rek. Bank Auto Debet</div>
+                            </div>
+                        </ng-container>
+                        <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                    </div>
+                </div>
+                <div class="row mb-3 row-gap-2">
+                    <app-display-data label="No. Rekening Konsumen" [value]="data.kk.noRekening"></app-display-data>
+                    <app-display-data label="Nama Rek. Konsumen" [value]="data.kk.rekeningAtasNama"></app-display-data>
+                    <app-display-data label="Cara Pembayaran" className="col-12"
+                        [value]="data.kk.pembayaran"></app-display-data>
+
+                    <div class="container-fluid">
+                        <hr />
+                    </div>
+
+                    <ng-container *ngIf="data.kk.autodebetRekeningLain">
+                        <div class="text-draft font-weight-bold fs-14">Autodebet ke no.rekening lain</div>
+                        <app-display-data label="No. Rekening untuk Autodebet"
+                            [value]="data.kk.noRekeningAutodebet"></app-display-data>
+                        <app-display-data label="Nama Rekening Autodebet"
+                            [value]="data.kk.namaAutodebet"></app-display-data>
+                        <app-display-data label="NIK Rekening Autodebet"
+                            [value]="data.kk.nikAutodebet"></app-display-data>
+                        <app-display-data label="Hubungan Dengan Konsumen"
+                            [value]="data.kk.hubunganDenganKonsumen"></app-display-data>
+                    </ng-container>
+
+                    <div class="container-fluid">
+                        <hr />
+                    </div>
+
+                    <div class="text-draft font-weight-bold fs-14">Data Mutasi Rekening</div>
+                    <app-display-data prefix="Rp." label="Total Mutasi Debit"
+                        [value]="data.kk.totalMutasiDebit | number"></app-display-data>
+                    <app-display-data prefix="Rp." label="Total Mutasi Kredit"
+                        [value]="data.kk.totalMutasiKredit | number"></app-display-data>
+                    <app-display-data className="col-12" prefix="Rp." label="Saldo Mengendap"
+                        [value]="data.kk.saldoMengendap | number"></app-display-data>
+                </div>
+            </div>
+
+            <div id="kepemilikanTempanTinggal" class="mb-2">
+                <div class="text-bcaf-blue font-weight-bold fs-14">Kepemilikan Tempat Tinggal</div>
+                <hr class="mb-3 mt-1">
+                <div class="row mb-3 row-gap-2">
+                    <app-display-data label="Status Rumah" className="col-12"
+                        [value]="data.statusRumah"></app-display-data>
+                    <app-display-data label="Luas Tanah" [value]="data.luasTanah"></app-display-data>
+                    <app-display-data label="Luas Bangunan" [value]="data.luasBangunan"></app-display-data>
+                </div>
+                <div class="row flex-wrap">
+                    <div class="col-6">
+                        <ng-container *ngIf="!loadingDoc">
+                            <div class="my-1 column">
+                                <app-document-preview [imgSrc]="null" sizeClass="half"
+                                    [previewOnly]="true"></app-document-preview>
+                                <div class="text-draft fw-600 fs-12">PBB</div>
+                            </div>
+                        </ng-container>
+                        <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                    </div>
+                    <div class="col-6">
+                        <ng-container *ngIf="!loadingDoc">
+                            <div class="my-1 column">
+                                <app-document-preview [imgSrc]="null" sizeClass="half"
+                                    [previewOnly]="true"></app-document-preview>
+                                <div class="text-draft fw-600 fs-12">AJB</div>
+                            </div>
+                        </ng-container>
+                        <app-img-loading *ngIf="loadingDoc"></app-img-loading>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

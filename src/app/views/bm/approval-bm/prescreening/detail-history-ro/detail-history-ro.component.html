@@ -1,0 +1,71 @@
+<div class="modal-overlay detail-history-modal">
+    <div class="modal-container">
+        <!-- Header -->
+        <div class="modal-header d-flex justify-content-between align-items-center">
+            <h5 class="modal-title">Detail History RO Konsumen</h5>
+            <button type="button" class="btn-close" aria-label="Close" (click)="close()">
+                <img src="assets/icons/close-btn.svg" alt="close" />
+            </button>
+        </div>
+        <!-- Body -->
+        <div class="modal-body">
+            <!-- Data Konsumen -->
+            <div class="section mb-4">
+                <div class="d-flex justify-content-between">
+                    <h6 class="section-title">
+                        Data Konsumen <span class="fw-bold fs-16">Achmad Fandhy Akhbar</span>
+                    </h6>
+                    <h6 class="section-title">
+                        Customer ID <span class="fw-bold fs-16">57850204</span>
+                    </h6>
+                </div>
+                <app-custom-table tableKey="existing" [tableConfigs]="tableConfigsExisting" [tableData]="existingList"
+                    [isLoading]="false" headerColor="gray" rowColor="gray">
+                </app-custom-table>
+            </div>
+            <!-- In Progress -->
+            <div class="section mb-5">
+                <app-custom-table tableKey="inProgress" [tableConfigs]="tableConfigsInProgress"
+                    [tableData]="inProgressList" [isLoading]="false" headerColor="gray" rowColor="gray">
+                </app-custom-table>
+            </div>
+            <!-- Reject -->
+            <div class="section">
+                <app-custom-table tableKey="reject" [tableConfigs]="tableConfigsReject" [tableData]="rejectList"
+                    [isLoading]="false" headerColor="gray" rowColor="gray">
+                </app-custom-table>
+            </div>
+
+            <!-- Data Pasangan -->
+            <div class="section mb-4">
+                <div class="d-flex justify-content-between">
+                    <h6 class="section-title">
+                        Data Pasangan <span class="fw-bold fs-16">Nike Zef</span>
+                    </h6>
+                    <h6 class="section-title">
+                        Customer ID <span class="fw-bold fs-16">57111204</span>
+                    </h6>
+                </div>
+                <app-custom-table tableKey="existing" [tableConfigs]="tableConfigsExistingPasangan"
+                    [tableData]="existingListPasangan" [isLoading]="false" headerColor="gray" rowColor="gray">
+                </app-custom-table>
+            </div>
+            <!-- In Progress -->
+            <div class="section mb-5">
+                <app-custom-table tableKey="inProgress" [tableConfigs]="tableConfigsInProgressPasangan"
+                    [tableData]="inProgressListPasangan" [isLoading]="false" headerColor="gray" rowColor="gray">
+                </app-custom-table>
+            </div>
+            <div class="tph-wrapper">
+                <div class="tph-box">
+                    <span class="tph-label">TPH</span>
+                    <span class="tph-value">Rp 644.000.000</span>
+                </div>
+                <div class="timestamp">
+                    <span class="timestamp-label">Time Stamp Penarikan Report</span>
+                    <span class="timestamp-value">Kamis, 22 Desember 2024 14:18:02</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

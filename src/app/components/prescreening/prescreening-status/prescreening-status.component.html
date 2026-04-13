@@ -1,0 +1,20 @@
+<ng-container>
+  <div *ngIf="!status || ['LOADING', 'PROGRESS', 'UNINITIATED', 'UNAVAILABLE'].includes(status)" class="status-loading">
+  </div>
+  <div *ngIf="['LOADING_REFRESH'].includes(status)" class="status-loading-refresh">
+  </div>
+  <ng-container *ngIf="status === 'DONE' && !isApproval">
+    <div *ngIf="!passed" class="status-failed"></div>
+    <div *ngIf="passed" class="status-success"></div>
+  </ng-container>
+
+  <ng-container *ngIf="status === 'DONE' && isApproval && !isSigma">
+    <div *ngIf="!passed" class="status-failed"></div>
+    <div *ngIf="passed" class="status-view-success"></div>
+  </ng-container>
+
+  <ng-container *ngIf="status === 'DONE' && isApproval && isSigma">
+    <div *ngIf="!passed" class="status-view-failed"></div>
+    <div *ngIf="passed" class="status-success"></div>
+  </ng-container>
+</ng-container>

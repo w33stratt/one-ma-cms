@@ -1,0 +1,40 @@
+<div class="mobile-container with-title-search-header">
+    <div class="fixed-top-container">
+        <title-header [menu]="{ title: 'Detail Approval', link: '/main' }"></title-header>
+    </div>
+    <!-- Menu Tabs -->
+    <div class="menu-tabs d-flex justify-content-around bg-white shadow-sm p-4">
+        <div class="tab-item text-center" [class.active]="activeTab === 'summary'" (click)="setTab('summary')">
+            <img src="assets/icons/summary-icon.svg" alt="Summary Icon" class="tab-icon mb-1" />
+            <div class="text-aplikasi-in">Summary</div>
+        </div>        
+        <div class="tab-item text-center" [class.active]="activeTab === 'prescreening'"
+            (click)="setTab('prescreening')">
+            <img src="assets/icons/prescreening-konsumen-icon.svg" alt="Prescreening-icon" class="tab-icon mb-1" />
+            <div class="text-aplikasi-in">Pre-Screening Konsumen</div>
+        </div>
+        <div class="tab-item text-center" [class.active]="activeTab === 'matching-kendaraan'" (click)="setTab('matching-kendaraan')">
+            <img src="assets/icons/matching-kendaraan-icon.svg" alt="matching-icon" class="tab-icon mb-1" />
+            <div class="text-aplikasi-in">Matching Kendaraan</div>
+        </div>
+        <div class="tab-item text-center" [class.active]="activeTab === 'detail-pengajuan'" (click)="setTab('detail-pengajuan')">
+            <img src="assets/icons/detail-pengajuan-icon.svg" alt="pengajuan-icon" class="tab-icon mb-1" />
+            <div class="text-aplikasi-in">Detail Pengajuan</div>
+        </div>
+    </div>
+    <!-- Dynamic Content -->
+    <div class="p-3">
+        @if (activeTab === 'summary') {
+            <app-summary-approval></app-summary-approval>
+        }        
+        @if (activeTab === 'prescreening') {
+            <app-prescreening></app-prescreening>            
+        }
+        @if (activeTab === 'matching-kendaraan') {
+            <app-matching-kendaraan></app-matching-kendaraan>
+        }
+        @if (activeTab === 'detail-pengajuan') {
+            <app-detail-pengajuan></app-detail-pengajuan>
+        }
+    </div>
+</div>

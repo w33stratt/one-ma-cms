@@ -1,0 +1,14 @@
+<section class="my-3 pb-2 bg-grey-light card-with-shadow">
+    <app-card-placeholder [isTransparent]="true" *ngIf="dataLoading"></app-card-placeholder>
+    <span class="fs-14 text-bcaf-blue"><strong>Pre - Screening Konsumen</strong></span>
+    <hr>
+    <div class="d-flex flex-wrap prescreening-view-konsumen" *ngIf="!dataLoading">
+        <app-prescreening-dukcapil></app-prescreening-dukcapil>
+        <app-prescreening-watchlist-konsumen></app-prescreening-watchlist-konsumen>
+        <app-prescreening-matching-external></app-prescreening-matching-external>
+        <app-prescreening-engine-scoring></app-prescreening-engine-scoring>
+        <app-prescreening-slik></app-prescreening-slik>
+        <app-prescreening-m-survey-konsumen></app-prescreening-m-survey-konsumen>
+        <app-prescreening-zona-kodepos></app-prescreening-zona-kodepos>
+    </div>
+</section>

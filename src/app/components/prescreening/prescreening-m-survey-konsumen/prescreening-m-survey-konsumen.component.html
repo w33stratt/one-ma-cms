@@ -1,0 +1,33 @@
+<section id="assetRegistry" class="border-0">
+    <div class="card-status mb-2">
+
+        <div class="status-text flex-grow-1">
+            <div class="d-flex justify-content-between">
+                <div>M Survey Konsumen</div>
+            </div>
+            <div *ngIf="!data?.surveyKonsumen?.status || data?.surveyKonsumen?.status === 'UNINITIATED'"
+                class="fs-10 font-weight-bold text-select-disable">
+                Belum Survey
+            </div>
+            <div class="lh-1">
+                <span *ngIf="data?.surveyKonsumen?.status === 'DONE'" class="fs-10">
+                    <span *ngIf="data?.surveyKonsumen?.passed" class="font-weight-bold text-success">
+                        Sudah Survey | BM Approved
+                    </span>
+                    <span *ngIf="!data?.surveyKonsumen?.passed" class="font-weight-bold">
+                        <span class="text-success">Sudah Survey</span> |
+                        <span class="text-danger">BM belum Approved</span>
+                    </span>
+                    <div *ngIf="data?.surveyKonsumen?.passed" class="fs-10 mt-1 font-weight-bold text-primary"
+                        [ngClass]="'ml-1'">
+                        <a (click)="goToMSurveyDetail()">Lihat Detail</a>
+                    </div>
+                </span>
+            </div>
+
+        </div>
+        <app-prescreening-status class="d-flex" [status]="data?.surveyKonsumen?.status"
+            [passed]="data?.surveyKonsumen?.passed">
+        </app-prescreening-status>
+    </div>
+</section>
